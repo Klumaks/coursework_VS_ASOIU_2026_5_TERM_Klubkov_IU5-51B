@@ -1,0 +1,8 @@
+@00
+1220 // LDI   R1, 0x20
+2440 // LOAD  R2, [R1]
+1640 // LDI   R3, 0x40
+34C0 // STORE R2, [R3]
+0000 // HALT
+@3F
+0000 // End of ROM; intervening words are initialized by soc_top.

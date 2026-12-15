@@ -1,0 +1,26 @@
+// PC   Instruction          Effect
+@00
+1200 // LDI   R1, 0x00        Address of N
+2240 // LOAD  R1, [R1]        R1 = N, later the copy counter
+1401 // LDI   R2, 0x01        Address of K
+2480 // LOAD  R2, [R2]        R2 = K, later the element being copied
+C447 // BLTU  R2, R1, 0x07    Stop reducing K when K < N
+5440 // SUB   R2, R1
+A004 // JUMP  0x04
+1620 // LDI   R3, 0x20        Read pointer
+1840 // LDI   R4, 0x40        Output base
+4880 // ADD   R4, R2          Write pointer = output base + reduced K
+1A40 // LDI   R5, 0x40
+4A40 // ADD   R5, R1          End of active output region, exclusive
+1C01 // LDI   R6, 1
+24C0 // LOAD  R2, [R3]        Copy loop starts at 0x0D
+3500 // STORE R2, [R4]
+4780 // ADD   R3, R6          Advance read pointer
+4980 // ADD   R4, R6          Advance write pointer
+5380 // SUB   R1, R6          Count one more element copied
+B217 // BEQ   R1, R0, 0x17    Done?
+B955 // BEQ   R4, R5, 0x15    Wrap needed?
+A00D // JUMP  0x0D
+1840 // LDI   R4, 0x40        Wrap to first output address
+A00D // JUMP  0x0D
+0000 // HALT
