@@ -1,0 +1,2182 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Running command `read_verilog rtl/cpu_core.v rtl/soc_top.v; chparam -set ROM_FILE "build/alu.hex" soc_top; synth_ice40 -top soc_top -json build/soc.json; check -assert' --
+
+1. Executing Verilog-2005 frontend: rtl/cpu_core.v
+Parsing Verilog input from `rtl/cpu_core.v' to AST representation.
+Generating RTLIL representation for module `\Program_Counter'.
+Generating RTLIL representation for module `\Register_File'.
+Generating RTLIL representation for module `\ALU'.
+Generating RTLIL representation for module `\Control_Unit'.
+Generating RTLIL representation for module `\cpu_core'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/soc_top.v
+Parsing Verilog input from `rtl/soc_top.v' to AST representation.
+Generating RTLIL representation for module `\Memory_Top'.
+Generating RTLIL representation for module `\soc_top'.
+Successfully finished Verilog frontend.
+Parameter \ROM_FILE = 104'01100010011101010110100101101100011001000010111101100001011011000111010100101110011010000110010101111000
+
+3. Executing AST frontend in derive mode using pre-parsed AST for module `\soc_top'.
+Parameter \ROM_FILE = 104'01100010011101010110100101101100011001000010111101100001011011000111010100101110011010000110010101111000
+Generating RTLIL representation for module `$paramod$d25d55b2fcb176315d9b53755e1e448201fcb620\soc_top'.
+
+4. Executing SYNTH_ICE40 pass.
+
+4.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/ice40/cells_sim.v
+Parsing Verilog input from `/usr/bin/../share/yosys/ice40/cells_sim.v' to AST representation.
+Generating RTLIL representation for module `\SB_IO'.
+Generating RTLIL representation for module `\SB_GB_IO'.
+Generating RTLIL representation for module `\SB_GB'.
+Generating RTLIL representation for module `\SB_LUT4'.
+Generating RTLIL representation for module `\SB_CARRY'.
+Generating RTLIL representation for module `\SB_DFF'.
+Generating RTLIL representation for module `\SB_DFFE'.
+Generating RTLIL representation for module `\SB_DFFSR'.
+Generating RTLIL representation for module `\SB_DFFR'.
+Generating RTLIL representation for module `\SB_DFFSS'.
+Generating RTLIL representation for module `\SB_DFFS'.
+Generating RTLIL representation for module `\SB_DFFESR'.
+Generating RTLIL representation for module `\SB_DFFER'.
+Generating RTLIL representation for module `\SB_DFFESS'.
+Generating RTLIL representation for module `\SB_DFFES'.
+Generating RTLIL representation for module `\SB_DFFN'.
+Generating RTLIL representation for module `\SB_DFFNE'.
+Generating RTLIL representation for module `\SB_DFFNSR'.
+Generating RTLIL representation for module `\SB_DFFNR'.
+Generating RTLIL representation for module `\SB_DFFNSS'.
+Generating RTLIL representation for module `\SB_DFFNS'.
+Generating RTLIL representation for module `\SB_DFFNESR'.
+Generating RTLIL representation for module `\SB_DFFNER'.
+Generating RTLIL representation for module `\SB_DFFNESS'.
+Generating RTLIL representation for module `\SB_DFFNES'.
+Generating RTLIL representation for module `\SB_RAM40_4K'.
+Generating RTLIL representation for module `\SB_RAM40_4KNR'.
+Generating RTLIL representation for module `\SB_RAM40_4KNW'.
+Generating RTLIL representation for module `\SB_RAM40_4KNRNW'.
+Generating RTLIL representation for module `\ICESTORM_LC'.
+Generating RTLIL representation for module `\SB_PLL40_CORE'.
+Generating RTLIL representation for module `\SB_PLL40_PAD'.
+Generating RTLIL representation for module `\SB_PLL40_2_PAD'.
+Generating RTLIL representation for module `\SB_PLL40_2F_CORE'.
+Generating RTLIL representation for module `\SB_PLL40_2F_PAD'.
+Generating RTLIL representation for module `\SB_WARMBOOT'.
+Generating RTLIL representation for module `\SB_SPRAM256KA'.
+Generating RTLIL representation for module `\SB_HFOSC'.
+Generating RTLIL representation for module `\SB_LFOSC'.
+Generating RTLIL representation for module `\SB_RGBA_DRV'.
+Generating RTLIL representation for module `\SB_LED_DRV_CUR'.
+Generating RTLIL representation for module `\SB_RGB_DRV'.
+Generating RTLIL representation for module `\SB_I2C'.
+Generating RTLIL representation for module `\SB_SPI'.
+Generating RTLIL representation for module `\SB_LEDDA_IP'.
+Generating RTLIL representation for module `\SB_FILTER_50NS'.
+Generating RTLIL representation for module `\SB_IO_I3C'.
+Generating RTLIL representation for module `\SB_IO_OD'.
+Generating RTLIL representation for module `\SB_MAC16'.
+Generating RTLIL representation for module `\ICESTORM_RAM'.
+Successfully finished Verilog frontend.
+
+4.2. Executing HIERARCHY pass (managing design hierarchy).
+
+4.2.1. Analyzing design hierarchy..
+Top module:  \soc_top
+Used module:     \Memory_Top
+Used module:     \cpu_core
+Used module:         \ALU
+Used module:         \Register_File
+Used module:         \Control_Unit
+Used module:         \Program_Counter
+Parameter 1 (\ROM_FILE) = 104'01100010011101010110100101101100011001000010111101100001011011000111010100101110011010000110010101111000
+
+4.2.2. Executing AST frontend in derive mode using pre-parsed AST for module `\Memory_Top'.
+Parameter 1 (\ROM_FILE) = 104'01100010011101010110100101101100011001000010111101100001011011000111010100101110011010000110010101111000
+Generating RTLIL representation for module `$paramod$d25d55b2fcb176315d9b53755e1e448201fcb620\Memory_Top'.
+
+4.2.3. Analyzing design hierarchy..
+Top module:  \soc_top
+Used module:     $paramod$d25d55b2fcb176315d9b53755e1e448201fcb620\Memory_Top
+Used module:     \cpu_core
+Used module:         \ALU
+Used module:         \Register_File
+Used module:         \Control_Unit
+Used module:         \Program_Counter
+
+4.2.4. Analyzing design hierarchy..
+Top module:  \soc_top
+Used module:     $paramod$d25d55b2fcb176315d9b53755e1e448201fcb620\Memory_Top
+Used module:     \cpu_core
+Used module:         \ALU
+Used module:         \Register_File
+Used module:         \Control_Unit
+Used module:         \Program_Counter
+Removing unused module `\Memory_Top'.
+Removed 1 unused modules.
+Mapping positional arguments of cell soc_top.fetch ($paramod$d25d55b2fcb176315d9b53755e1e448201fcb620\Memory_Top).
+Mapping positional arguments of cell soc_top.core (cpu_core).
+Mapping positional arguments of cell cpu_core.alu (ALU).
+Mapping positional arguments of cell cpu_core.regs (Register_File).
+Mapping positional arguments of cell cpu_core.control (Control_Unit).
+Mapping positional arguments of cell cpu_core.counter (Program_Counter).
+
+4.3. Executing PROC pass (convert processes to netlists).
+
+4.3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `$paramod$d25d55b2fcb176315d9b53755e1e448201fcb620\Memory_Top.$proc$rtl/soc_top.v:0$631'.
+Cleaned up 0 empty switches.
+
+4.3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1414$437 in module SB_DFFNES.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1353$430 in module SB_DFFNESS.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1273$426 in module SB_DFFNER.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1212$419 in module SB_DFFNESR.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1138$416 in module SB_DFFNS.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1088$413 in module SB_DFFNSS.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1017$410 in module SB_DFFNR.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:967$407 in module SB_DFFNSR.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:803$399 in module SB_DFFES.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:742$392 in module SB_DFFESS.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:662$388 in module SB_DFFER.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:601$381 in module SB_DFFESR.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:527$378 in module SB_DFFS.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:477$375 in module SB_DFFSS.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:406$372 in module SB_DFFR.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:356$369 in module SB_DFFSR.
+Marked 1 switch rules as full_case in process $proc$rtl/soc_top.v:37$176 in module soc_top.
+Marked 2 switch rules as full_case in process $proc$rtl/soc_top.v:45$177 in module soc_top.
+Marked 2 switch rules as full_case in process $proc$rtl/soc_top.v:14$588 in module $paramod$d25d55b2fcb176315d9b53755e1e448201fcb620\Memory_Top.
+Marked 1 switch rules as full_case in process $proc$rtl/cpu_core.v:67$91 in module cpu_core.
+Marked 1 switch rules as full_case in process $proc$rtl/cpu_core.v:43$78 in module Control_Unit.
+Marked 1 switch rules as full_case in process $proc$rtl/cpu_core.v:23$43 in module ALU.
+Marked 2 switch rules as full_case in process $proc$rtl/cpu_core.v:17$15 in module Register_File.
+Marked 2 switch rules as full_case in process $proc$rtl/cpu_core.v:5$2 in module Program_Counter.
+Removed a total of 0 dead cases.
+
+4.3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 8 redundant assignments.
+Promoted 51 assignments to connections.
+
+4.3.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\SB_DFFNES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$440'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFNESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$436'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFNER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$429'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFNESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$425'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFNS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$418'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFNSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$415'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFNR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$412'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFNSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$409'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFNE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$406'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFN.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$404'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$402'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$398'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$391'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$387'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$380'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$377'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$374'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$371'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$368'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFF.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$366'.
+  Set init value: \Q = 1'0
+
+4.3.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \S in `\SB_DFFNES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1414$437'.
+Found async reset \R in `\SB_DFFNER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1273$426'.
+Found async reset \S in `\SB_DFFNS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1138$416'.
+Found async reset \R in `\SB_DFFNR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1017$410'.
+Found async reset \S in `\SB_DFFES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:803$399'.
+Found async reset \R in `\SB_DFFER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:662$388'.
+Found async reset \S in `\SB_DFFS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:527$378'.
+Found async reset \R in `\SB_DFFR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:406$372'.
+
+4.3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~35 debug messages>
+
+4.3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\SB_DFFNES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$440'.
+Creating decoders for process `\SB_DFFNES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1414$437'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFNESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$436'.
+Creating decoders for process `\SB_DFFNESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1353$430'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFNER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$429'.
+Creating decoders for process `\SB_DFFNER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1273$426'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFNESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$425'.
+Creating decoders for process `\SB_DFFNESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1212$419'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFNS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$418'.
+Creating decoders for process `\SB_DFFNS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1138$416'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFNSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$415'.
+Creating decoders for process `\SB_DFFNSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1088$413'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFNR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$412'.
+Creating decoders for process `\SB_DFFNR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1017$410'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFNSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$409'.
+Creating decoders for process `\SB_DFFNSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:967$407'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFNE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$406'.
+Creating decoders for process `\SB_DFFNE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:922$405'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFN.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$404'.
+Creating decoders for process `\SB_DFFN.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:882$403'.
+Creating decoders for process `\SB_DFFES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$402'.
+Creating decoders for process `\SB_DFFES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:803$399'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$398'.
+Creating decoders for process `\SB_DFFESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:742$392'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$391'.
+Creating decoders for process `\SB_DFFER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:662$388'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$387'.
+Creating decoders for process `\SB_DFFESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:601$381'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$380'.
+Creating decoders for process `\SB_DFFS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:527$378'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$377'.
+Creating decoders for process `\SB_DFFSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:477$375'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$374'.
+Creating decoders for process `\SB_DFFR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:406$372'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$371'.
+Creating decoders for process `\SB_DFFSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:356$369'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$368'.
+Creating decoders for process `\SB_DFFE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:311$367'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFF.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$366'.
+Creating decoders for process `\SB_DFF.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:271$365'.
+Creating decoders for process `\soc_top.$proc$rtl/soc_top.v:37$176'.
+     1/1: $1\mmio[7:0]
+Creating decoders for process `\soc_top.$proc$rtl/soc_top.v:45$177'.
+     1/11: $2$memwr$\ram$rtl/soc_top.v:53$173_EN[7:0]$194
+     2/11: $2$memwr$\ram$rtl/soc_top.v:53$173_DATA[7:0]$193
+     3/11: $2$memwr$\ram$rtl/soc_top.v:53$173_ADDR[6:0]$192
+     4/11: $1$memwr$\ram$rtl/soc_top.v:53$173_EN[7:0]$183
+     5/11: $1$memwr$\ram$rtl/soc_top.v:53$173_DATA[7:0]$182
+     6/11: $1$memwr$\ram$rtl/soc_top.v:53$173_ADDR[6:0]$181
+     7/11: $0\ack[0:0]
+     8/11: $0\x[7:0]
+     9/11: $0\cmd[7:0]
+    10/11: $0\port_d[7:0]
+    11/11: $0\y[7:0]
+Creating decoders for process `$paramod$d25d55b2fcb176315d9b53755e1e448201fcb620\Memory_Top.$proc$rtl/soc_top.v:14$588'.
+     1/20: $2$memwr$\line$rtl/soc_top.v:19$581_EN[15:0]$618
+     2/20: $2$memwr$\line$rtl/soc_top.v:19$581_DATA[15:0]$617
+     3/20: $2$memwr$\line$rtl/soc_top.v:19$581_ADDR[1:0]$616
+     4/20: $2$memwr$\tag$rtl/soc_top.v:18$580_EN[3:0]$615
+     5/20: $2$memwr$\tag$rtl/soc_top.v:18$580_DATA[3:0]$614
+     6/20: $2$memwr$\tag$rtl/soc_top.v:18$580_ADDR[1:0]$613
+     7/20: $2$lookahead\present$587[3:0]$619
+     8/20: $2$bitselwrite$data$rtl/soc_top.v:17$578[3:0]$611
+     9/20: $2$bitselwrite$mask$rtl/soc_top.v:17$577[3:0]$610
+    10/20: $2$bitselwrite$sel$rtl/soc_top.v:17$579[1:0]$612
+    11/20: $1$lookahead\present$587[3:0]$608
+    12/20: $1$memwr$\line$rtl/soc_top.v:19$581_EN[15:0]$607
+    13/20: $1$memwr$\line$rtl/soc_top.v:19$581_DATA[15:0]$606
+    14/20: $1$memwr$\line$rtl/soc_top.v:19$581_ADDR[1:0]$605
+    15/20: $1$memwr$\tag$rtl/soc_top.v:18$580_EN[3:0]$604
+    16/20: $1$memwr$\tag$rtl/soc_top.v:18$580_DATA[3:0]$603
+    17/20: $1$memwr$\tag$rtl/soc_top.v:18$580_ADDR[1:0]$602
+    18/20: $1$bitselwrite$sel$rtl/soc_top.v:17$579[1:0]$601
+    19/20: $1$bitselwrite$data$rtl/soc_top.v:17$578[3:0]$600
+    20/20: $1$bitselwrite$mask$rtl/soc_top.v:17$577[3:0]$599
+Creating decoders for process `\cpu_core.$proc$rtl/cpu_core.v:67$91'.
+     1/2: $0\ex_pc[5:0]
+     2/2: $0\ir[15:0]
+Creating decoders for process `\Control_Unit.$proc$rtl/cpu_core.v:43$78'.
+     1/1: $0\halted[0:0]
+Creating decoders for process `\ALU.$proc$rtl/cpu_core.v:23$43'.
+     1/1: $1\y[7:0]
+Creating decoders for process `\Register_File.$proc$rtl/cpu_core.v:17$15'.
+     1/15: $2$memwr$\r$rtl/cpu_core.v:19$12_EN[7:0]$42
+     2/15: $2$memwr$\r$rtl/cpu_core.v:19$12_DATA[7:0]$41
+     3/15: $2$memwr$\r$rtl/cpu_core.v:19$12_ADDR[2:0]$40
+     4/15: $1\i[31:0]
+     5/15: $1$memwr$\r$rtl/cpu_core.v:18$11_EN[7:0]$34
+     6/15: $1$memwr$\r$rtl/cpu_core.v:18$10_EN[7:0]$33
+     7/15: $1$memwr$\r$rtl/cpu_core.v:18$9_EN[7:0]$32
+     8/15: $1$memwr$\r$rtl/cpu_core.v:18$8_EN[7:0]$31
+     9/15: $1$memwr$\r$rtl/cpu_core.v:18$7_EN[7:0]$30
+    10/15: $1$memwr$\r$rtl/cpu_core.v:18$6_EN[7:0]$29
+    11/15: $1$memwr$\r$rtl/cpu_core.v:18$5_EN[7:0]$28
+    12/15: $1$memwr$\r$rtl/cpu_core.v:18$4_EN[7:0]$27
+    13/15: $1$memwr$\r$rtl/cpu_core.v:19$12_EN[7:0]$37
+    14/15: $1$memwr$\r$rtl/cpu_core.v:19$12_DATA[7:0]$36
+    15/15: $1$memwr$\r$rtl/cpu_core.v:19$12_ADDR[2:0]$35
+Creating decoders for process `\Program_Counter.$proc$rtl/cpu_core.v:5$2'.
+     1/1: $0\pc[5:0]
+
+4.3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\soc_top.\mmio' from process `\soc_top.$proc$rtl/soc_top.v:37$176'.
+No latch inferred for signal `\ALU.\y' from process `\ALU.$proc$rtl/cpu_core.v:23$43'.
+
+4.3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\SB_DFFNES.\Q' using process `\SB_DFFNES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1414$437'.
+  created $adff cell `$procdff$911' with negative edge clock and positive level reset.
+Creating register for signal `\SB_DFFNESS.\Q' using process `\SB_DFFNESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1353$430'.
+  created $dff cell `$procdff$912' with negative edge clock.
+Creating register for signal `\SB_DFFNER.\Q' using process `\SB_DFFNER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1273$426'.
+  created $adff cell `$procdff$913' with negative edge clock and positive level reset.
+Creating register for signal `\SB_DFFNESR.\Q' using process `\SB_DFFNESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1212$419'.
+  created $dff cell `$procdff$914' with negative edge clock.
+Creating register for signal `\SB_DFFNS.\Q' using process `\SB_DFFNS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1138$416'.
+  created $adff cell `$procdff$915' with negative edge clock and positive level reset.
+Creating register for signal `\SB_DFFNSS.\Q' using process `\SB_DFFNSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1088$413'.
+  created $dff cell `$procdff$916' with negative edge clock.
+Creating register for signal `\SB_DFFNR.\Q' using process `\SB_DFFNR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1017$410'.
+  created $adff cell `$procdff$917' with negative edge clock and positive level reset.
+Creating register for signal `\SB_DFFNSR.\Q' using process `\SB_DFFNSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:967$407'.
+  created $dff cell `$procdff$918' with negative edge clock.
+Creating register for signal `\SB_DFFNE.\Q' using process `\SB_DFFNE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:922$405'.
+  created $dff cell `$procdff$919' with negative edge clock.
+Creating register for signal `\SB_DFFN.\Q' using process `\SB_DFFN.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:882$403'.
+  created $dff cell `$procdff$920' with negative edge clock.
+Creating register for signal `\SB_DFFES.\Q' using process `\SB_DFFES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:803$399'.
+  created $adff cell `$procdff$921' with positive edge clock and positive level reset.
+Creating register for signal `\SB_DFFESS.\Q' using process `\SB_DFFESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:742$392'.
+  created $dff cell `$procdff$922' with positive edge clock.
+Creating register for signal `\SB_DFFER.\Q' using process `\SB_DFFER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:662$388'.
+  created $adff cell `$procdff$923' with positive edge clock and positive level reset.
+Creating register for signal `\SB_DFFESR.\Q' using process `\SB_DFFESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:601$381'.
+  created $dff cell `$procdff$924' with positive edge clock.
+Creating register for signal `\SB_DFFS.\Q' using process `\SB_DFFS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:527$378'.
+  created $adff cell `$procdff$925' with positive edge clock and positive level reset.
+Creating register for signal `\SB_DFFSS.\Q' using process `\SB_DFFSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:477$375'.
+  created $dff cell `$procdff$926' with positive edge clock.
+Creating register for signal `\SB_DFFR.\Q' using process `\SB_DFFR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:406$372'.
+  created $adff cell `$procdff$927' with positive edge clock and positive level reset.
+Creating register for signal `\SB_DFFSR.\Q' using process `\SB_DFFSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:356$369'.
+  created $dff cell `$procdff$928' with positive edge clock.
+Creating register for signal `\SB_DFFE.\Q' using process `\SB_DFFE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:311$367'.
+  created $dff cell `$procdff$929' with positive edge clock.
+Creating register for signal `\SB_DFF.\Q' using process `\SB_DFF.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:271$365'.
+  created $dff cell `$procdff$930' with positive edge clock.
+Creating register for signal `\soc_top.\y' using process `\soc_top.$proc$rtl/soc_top.v:45$177'.
+  created $dff cell `$procdff$931' with positive edge clock.
+Creating register for signal `\soc_top.\port_d' using process `\soc_top.$proc$rtl/soc_top.v:45$177'.
+  created $dff cell `$procdff$932' with positive edge clock.
+Creating register for signal `\soc_top.\ack' using process `\soc_top.$proc$rtl/soc_top.v:45$177'.
+  created $dff cell `$procdff$933' with positive edge clock.
+Creating register for signal `\soc_top.\cmd' using process `\soc_top.$proc$rtl/soc_top.v:45$177'.
+  created $dff cell `$procdff$934' with positive edge clock.
+Creating register for signal `\soc_top.\x' using process `\soc_top.$proc$rtl/soc_top.v:45$177'.
+  created $dff cell `$procdff$935' with positive edge clock.
+Creating register for signal `\soc_top.$memwr$\ram$rtl/soc_top.v:53$173_ADDR' using process `\soc_top.$proc$rtl/soc_top.v:45$177'.
+  created $dff cell `$procdff$936' with positive edge clock.
+Creating register for signal `\soc_top.$memwr$\ram$rtl/soc_top.v:53$173_DATA' using process `\soc_top.$proc$rtl/soc_top.v:45$177'.
+  created $dff cell `$procdff$937' with positive edge clock.
+Creating register for signal `\soc_top.$memwr$\ram$rtl/soc_top.v:53$173_EN' using process `\soc_top.$proc$rtl/soc_top.v:45$177'.
+  created $dff cell `$procdff$938' with positive edge clock.
+Creating register for signal `$paramod$d25d55b2fcb176315d9b53755e1e448201fcb620\Memory_Top.\present' using process `$paramod$d25d55b2fcb176315d9b53755e1e448201fcb620\Memory_Top.$proc$rtl/soc_top.v:14$588'.
+  created $dff cell `$procdff$939' with positive edge clock.
+Creating register for signal `$paramod$d25d55b2fcb176315d9b53755e1e448201fcb620\Memory_Top.$bitselwrite$mask$rtl/soc_top.v:17$577' using process `$paramod$d25d55b2fcb176315d9b53755e1e448201fcb620\Memory_Top.$proc$rtl/soc_top.v:14$588'.
+  created $dff cell `$procdff$940' with positive edge clock.
+Creating register for signal `$paramod$d25d55b2fcb176315d9b53755e1e448201fcb620\Memory_Top.$bitselwrite$data$rtl/soc_top.v:17$578' using process `$paramod$d25d55b2fcb176315d9b53755e1e448201fcb620\Memory_Top.$proc$rtl/soc_top.v:14$588'.
+  created $dff cell `$procdff$941' with positive edge clock.
+Creating register for signal `$paramod$d25d55b2fcb176315d9b53755e1e448201fcb620\Memory_Top.$bitselwrite$sel$rtl/soc_top.v:17$579' using process `$paramod$d25d55b2fcb176315d9b53755e1e448201fcb620\Memory_Top.$proc$rtl/soc_top.v:14$588'.
+  created $dff cell `$procdff$942' with positive edge clock.
+Creating register for signal `$paramod$d25d55b2fcb176315d9b53755e1e448201fcb620\Memory_Top.$memwr$\tag$rtl/soc_top.v:18$580_ADDR' using process `$paramod$d25d55b2fcb176315d9b53755e1e448201fcb620\Memory_Top.$proc$rtl/soc_top.v:14$588'.
+  created $dff cell `$procdff$943' with positive edge clock.
+Creating register for signal `$paramod$d25d55b2fcb176315d9b53755e1e448201fcb620\Memory_Top.$memwr$\tag$rtl/soc_top.v:18$580_DATA' using process `$paramod$d25d55b2fcb176315d9b53755e1e448201fcb620\Memory_Top.$proc$rtl/soc_top.v:14$588'.
+  created $dff cell `$procdff$944' with positive edge clock.
+Creating register for signal `$paramod$d25d55b2fcb176315d9b53755e1e448201fcb620\Memory_Top.$memwr$\tag$rtl/soc_top.v:18$580_EN' using process `$paramod$d25d55b2fcb176315d9b53755e1e448201fcb620\Memory_Top.$proc$rtl/soc_top.v:14$588'.
+  created $dff cell `$procdff$945' with positive edge clock.
+Creating register for signal `$paramod$d25d55b2fcb176315d9b53755e1e448201fcb620\Memory_Top.$memwr$\line$rtl/soc_top.v:19$581_ADDR' using process `$paramod$d25d55b2fcb176315d9b53755e1e448201fcb620\Memory_Top.$proc$rtl/soc_top.v:14$588'.
+  created $dff cell `$procdff$946' with positive edge clock.
+Creating register for signal `$paramod$d25d55b2fcb176315d9b53755e1e448201fcb620\Memory_Top.$memwr$\line$rtl/soc_top.v:19$581_DATA' using process `$paramod$d25d55b2fcb176315d9b53755e1e448201fcb620\Memory_Top.$proc$rtl/soc_top.v:14$588'.
+  created $dff cell `$procdff$947' with positive edge clock.
+Creating register for signal `$paramod$d25d55b2fcb176315d9b53755e1e448201fcb620\Memory_Top.$memwr$\line$rtl/soc_top.v:19$581_EN' using process `$paramod$d25d55b2fcb176315d9b53755e1e448201fcb620\Memory_Top.$proc$rtl/soc_top.v:14$588'.
+  created $dff cell `$procdff$948' with positive edge clock.
+Creating register for signal `$paramod$d25d55b2fcb176315d9b53755e1e448201fcb620\Memory_Top.$lookahead\present$587' using process `$paramod$d25d55b2fcb176315d9b53755e1e448201fcb620\Memory_Top.$proc$rtl/soc_top.v:14$588'.
+  created $dff cell `$procdff$949' with positive edge clock.
+Creating register for signal `\cpu_core.\valid' using process `\cpu_core.$proc$rtl/cpu_core.v:67$91'.
+  created $dff cell `$procdff$950' with positive edge clock.
+Creating register for signal `\cpu_core.\ir' using process `\cpu_core.$proc$rtl/cpu_core.v:67$91'.
+  created $dff cell `$procdff$951' with positive edge clock.
+Creating register for signal `\cpu_core.\ex_pc' using process `\cpu_core.$proc$rtl/cpu_core.v:67$91'.
+  created $dff cell `$procdff$952' with positive edge clock.
+Creating register for signal `\Control_Unit.\halted' using process `\Control_Unit.$proc$rtl/cpu_core.v:43$78'.
+  created $dff cell `$procdff$953' with positive edge clock.
+Creating register for signal `\Register_File.\i' using process `\Register_File.$proc$rtl/cpu_core.v:17$15'.
+  created $dff cell `$procdff$954' with positive edge clock.
+Creating register for signal `\Register_File.$memwr$\r$rtl/cpu_core.v:18$4_EN' using process `\Register_File.$proc$rtl/cpu_core.v:17$15'.
+  created $dff cell `$procdff$955' with positive edge clock.
+Creating register for signal `\Register_File.$memwr$\r$rtl/cpu_core.v:18$5_EN' using process `\Register_File.$proc$rtl/cpu_core.v:17$15'.
+  created $dff cell `$procdff$956' with positive edge clock.
+Creating register for signal `\Register_File.$memwr$\r$rtl/cpu_core.v:18$6_EN' using process `\Register_File.$proc$rtl/cpu_core.v:17$15'.
+  created $dff cell `$procdff$957' with positive edge clock.
+Creating register for signal `\Register_File.$memwr$\r$rtl/cpu_core.v:18$7_EN' using process `\Register_File.$proc$rtl/cpu_core.v:17$15'.
+  created $dff cell `$procdff$958' with positive edge clock.
+Creating register for signal `\Register_File.$memwr$\r$rtl/cpu_core.v:18$8_EN' using process `\Register_File.$proc$rtl/cpu_core.v:17$15'.
+  created $dff cell `$procdff$959' with positive edge clock.
+Creating register for signal `\Register_File.$memwr$\r$rtl/cpu_core.v:18$9_EN' using process `\Register_File.$proc$rtl/cpu_core.v:17$15'.
+  created $dff cell `$procdff$960' with positive edge clock.
+Creating register for signal `\Register_File.$memwr$\r$rtl/cpu_core.v:18$10_EN' using process `\Register_File.$proc$rtl/cpu_core.v:17$15'.
+  created $dff cell `$procdff$961' with positive edge clock.
+Creating register for signal `\Register_File.$memwr$\r$rtl/cpu_core.v:18$11_EN' using process `\Register_File.$proc$rtl/cpu_core.v:17$15'.
+  created $dff cell `$procdff$962' with positive edge clock.
+Creating register for signal `\Register_File.$memwr$\r$rtl/cpu_core.v:19$12_ADDR' using process `\Register_File.$proc$rtl/cpu_core.v:17$15'.
+  created $dff cell `$procdff$963' with positive edge clock.
+Creating register for signal `\Register_File.$memwr$\r$rtl/cpu_core.v:19$12_DATA' using process `\Register_File.$proc$rtl/cpu_core.v:17$15'.
+  created $dff cell `$procdff$964' with positive edge clock.
+Creating register for signal `\Register_File.$memwr$\r$rtl/cpu_core.v:19$12_EN' using process `\Register_File.$proc$rtl/cpu_core.v:17$15'.
+  created $dff cell `$procdff$965' with positive edge clock.
+Creating register for signal `\Program_Counter.\pc' using process `\Program_Counter.$proc$rtl/cpu_core.v:5$2'.
+  created $dff cell `$procdff$966' with positive edge clock.
+
+4.3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `SB_DFFNES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$440'.
+Found and cleaned up 1 empty switch in `\SB_DFFNES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1414$437'.
+Removing empty process `SB_DFFNES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1414$437'.
+Removing empty process `SB_DFFNESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$436'.
+Found and cleaned up 2 empty switches in `\SB_DFFNESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1353$430'.
+Removing empty process `SB_DFFNESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1353$430'.
+Removing empty process `SB_DFFNER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$429'.
+Found and cleaned up 1 empty switch in `\SB_DFFNER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1273$426'.
+Removing empty process `SB_DFFNER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1273$426'.
+Removing empty process `SB_DFFNESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$425'.
+Found and cleaned up 2 empty switches in `\SB_DFFNESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1212$419'.
+Removing empty process `SB_DFFNESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1212$419'.
+Removing empty process `SB_DFFNS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$418'.
+Removing empty process `SB_DFFNS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1138$416'.
+Removing empty process `SB_DFFNSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$415'.
+Found and cleaned up 1 empty switch in `\SB_DFFNSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1088$413'.
+Removing empty process `SB_DFFNSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1088$413'.
+Removing empty process `SB_DFFNR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$412'.
+Removing empty process `SB_DFFNR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1017$410'.
+Removing empty process `SB_DFFNSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$409'.
+Found and cleaned up 1 empty switch in `\SB_DFFNSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:967$407'.
+Removing empty process `SB_DFFNSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:967$407'.
+Removing empty process `SB_DFFNE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$406'.
+Found and cleaned up 1 empty switch in `\SB_DFFNE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:922$405'.
+Removing empty process `SB_DFFNE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:922$405'.
+Removing empty process `SB_DFFN.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$404'.
+Removing empty process `SB_DFFN.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:882$403'.
+Removing empty process `SB_DFFES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$402'.
+Found and cleaned up 1 empty switch in `\SB_DFFES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:803$399'.
+Removing empty process `SB_DFFES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:803$399'.
+Removing empty process `SB_DFFESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$398'.
+Found and cleaned up 2 empty switches in `\SB_DFFESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:742$392'.
+Removing empty process `SB_DFFESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:742$392'.
+Removing empty process `SB_DFFER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$391'.
+Found and cleaned up 1 empty switch in `\SB_DFFER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:662$388'.
+Removing empty process `SB_DFFER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:662$388'.
+Removing empty process `SB_DFFESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$387'.
+Found and cleaned up 2 empty switches in `\SB_DFFESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:601$381'.
+Removing empty process `SB_DFFESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:601$381'.
+Removing empty process `SB_DFFS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$380'.
+Removing empty process `SB_DFFS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:527$378'.
+Removing empty process `SB_DFFSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$377'.
+Found and cleaned up 1 empty switch in `\SB_DFFSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:477$375'.
+Removing empty process `SB_DFFSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:477$375'.
+Removing empty process `SB_DFFR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$374'.
+Removing empty process `SB_DFFR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:406$372'.
+Removing empty process `SB_DFFSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$371'.
+Found and cleaned up 1 empty switch in `\SB_DFFSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:356$369'.
+Removing empty process `SB_DFFSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:356$369'.
+Removing empty process `SB_DFFE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$368'.
+Found and cleaned up 1 empty switch in `\SB_DFFE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:311$367'.
+Removing empty process `SB_DFFE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:311$367'.
+Removing empty process `SB_DFF.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$366'.
+Removing empty process `SB_DFF.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:271$365'.
+Found and cleaned up 1 empty switch in `\soc_top.$proc$rtl/soc_top.v:37$176'.
+Removing empty process `soc_top.$proc$rtl/soc_top.v:37$176'.
+Found and cleaned up 4 empty switches in `\soc_top.$proc$rtl/soc_top.v:45$177'.
+Removing empty process `soc_top.$proc$rtl/soc_top.v:45$177'.
+Found and cleaned up 2 empty switches in `$paramod$d25d55b2fcb176315d9b53755e1e448201fcb620\Memory_Top.$proc$rtl/soc_top.v:14$588'.
+Removing empty process `$paramod$d25d55b2fcb176315d9b53755e1e448201fcb620\Memory_Top.$proc$rtl/soc_top.v:14$588'.
+Found and cleaned up 2 empty switches in `\cpu_core.$proc$rtl/cpu_core.v:67$91'.
+Removing empty process `cpu_core.$proc$rtl/cpu_core.v:67$91'.
+Found and cleaned up 2 empty switches in `\Control_Unit.$proc$rtl/cpu_core.v:43$78'.
+Removing empty process `Control_Unit.$proc$rtl/cpu_core.v:43$78'.
+Found and cleaned up 1 empty switch in `\ALU.$proc$rtl/cpu_core.v:23$43'.
+Removing empty process `ALU.$proc$rtl/cpu_core.v:23$43'.
+Found and cleaned up 2 empty switches in `\Register_File.$proc$rtl/cpu_core.v:17$15'.
+Removing empty process `Register_File.$proc$rtl/cpu_core.v:17$15'.
+Found and cleaned up 3 empty switches in `\Program_Counter.$proc$rtl/cpu_core.v:5$2'.
+Removing empty process `Program_Counter.$proc$rtl/cpu_core.v:5$2'.
+Cleaned up 35 empty switches.
+
+4.3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module soc_top.
+<suppressed ~1 debug messages>
+Optimizing module $paramod$d25d55b2fcb176315d9b53755e1e448201fcb620\Memory_Top.
+<suppressed ~10 debug messages>
+Optimizing module cpu_core.
+Optimizing module Control_Unit.
+<suppressed ~1 debug messages>
+Optimizing module ALU.
+Optimizing module Register_File.
+<suppressed ~1 debug messages>
+Optimizing module Program_Counter.
+
+4.4. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod$d25d55b2fcb176315d9b53755e1e448201fcb620\Memory_Top.
+Deleting now unused module cpu_core.
+Deleting now unused module Control_Unit.
+Deleting now unused module ALU.
+Deleting now unused module Register_File.
+Deleting now unused module Program_Counter.
+<suppressed ~6 debug messages>
+
+4.5. Executing TRIBUF pass.
+
+4.6. Executing DEMINOUT pass (demote inout ports to input or output).
+
+4.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module soc_top.
+<suppressed ~2 debug messages>
+
+4.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \soc_top..
+Removed 41 unused cells and 220 unused wires.
+<suppressed ~49 debug messages>
+
+4.9. Executing CHECK pass (checking for obvious problems).
+Checking module soc_top...
+Found and reported 0 problems.
+
+4.10. Executing OPT pass (performing simple optimizations).
+
+4.10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module soc_top.
+
+4.10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\soc_top'.
+<suppressed ~18 debug messages>
+Removed a total of 6 cells.
+
+4.10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \soc_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $flatten\core.\regs.$procmux$853.
+    dead port 1/2 on $mux $flatten\core.\regs.$procmux$859.
+    dead port 1/2 on $mux $flatten\core.\regs.$procmux$865.
+    dead port 1/2 on $mux $flatten\fetch.$procmux$740.
+    dead port 1/2 on $mux $flatten\fetch.$procmux$746.
+    dead port 1/2 on $mux $flatten\fetch.$procmux$752.
+    dead port 1/2 on $mux $flatten\fetch.$procmux$758.
+    dead port 1/2 on $mux $flatten\fetch.$procmux$764.
+    dead port 1/2 on $mux $flatten\fetch.$procmux$770.
+    dead port 1/2 on $mux $flatten\fetch.$procmux$776.
+    dead port 1/2 on $mux $procmux$686.
+    dead port 1/2 on $mux $procmux$692.
+    dead port 1/2 on $mux $procmux$698.
+Removed 13 multiplexer ports.
+<suppressed ~29 debug messages>
+
+4.10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \soc_top.
+    Consolidated identical input bits for $mux cell $flatten\core.\regs.$procmux$850:
+      Old ports: A=8'00000000, B=8'11111111, Y=$flatten\core.\regs.$procmux$850_Y
+      New ports: A=1'0, B=1'1, Y=$flatten\core.\regs.$procmux$850_Y [0]
+      New connections: $flatten\core.\regs.$procmux$850_Y [7:1] = { $flatten\core.\regs.$procmux$850_Y [0] $flatten\core.\regs.$procmux$850_Y [0] $flatten\core.\regs.$procmux$850_Y [0] $flatten\core.\regs.$procmux$850_Y [0] $flatten\core.\regs.$procmux$850_Y [0] $flatten\core.\regs.$procmux$850_Y [0] $flatten\core.\regs.$procmux$850_Y [0] }
+    Consolidated identical input bits for $mux cell $flatten\core.\regs.$procmux$871:
+      Old ports: A=8'00000000, B=8'11111111, Y=$flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$11_EN[7:0]$23
+      New ports: A=1'0, B=1'1, Y=$flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$11_EN[7:0]$23 [0]
+      New connections: $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$11_EN[7:0]$23 [7:1] = { $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$11_EN[7:0]$23 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$11_EN[7:0]$23 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$11_EN[7:0]$23 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$11_EN[7:0]$23 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$11_EN[7:0]$23 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$11_EN[7:0]$23 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$11_EN[7:0]$23 [0] }
+    Consolidated identical input bits for $mux cell $flatten\core.\regs.$procmux$874:
+      Old ports: A=8'00000000, B=8'11111111, Y=$flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$10_EN[7:0]$22
+      New ports: A=1'0, B=1'1, Y=$flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$10_EN[7:0]$22 [0]
+      New connections: $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$10_EN[7:0]$22 [7:1] = { $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$10_EN[7:0]$22 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$10_EN[7:0]$22 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$10_EN[7:0]$22 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$10_EN[7:0]$22 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$10_EN[7:0]$22 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$10_EN[7:0]$22 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$10_EN[7:0]$22 [0] }
+    Consolidated identical input bits for $mux cell $flatten\core.\regs.$procmux$877:
+      Old ports: A=8'00000000, B=8'11111111, Y=$flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$9_EN[7:0]$21
+      New ports: A=1'0, B=1'1, Y=$flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$9_EN[7:0]$21 [0]
+      New connections: $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$9_EN[7:0]$21 [7:1] = { $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$9_EN[7:0]$21 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$9_EN[7:0]$21 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$9_EN[7:0]$21 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$9_EN[7:0]$21 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$9_EN[7:0]$21 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$9_EN[7:0]$21 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$9_EN[7:0]$21 [0] }
+    Consolidated identical input bits for $mux cell $flatten\core.\regs.$procmux$880:
+      Old ports: A=8'00000000, B=8'11111111, Y=$flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$8_EN[7:0]$20
+      New ports: A=1'0, B=1'1, Y=$flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$8_EN[7:0]$20 [0]
+      New connections: $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$8_EN[7:0]$20 [7:1] = { $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$8_EN[7:0]$20 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$8_EN[7:0]$20 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$8_EN[7:0]$20 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$8_EN[7:0]$20 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$8_EN[7:0]$20 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$8_EN[7:0]$20 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$8_EN[7:0]$20 [0] }
+    Consolidated identical input bits for $mux cell $flatten\core.\regs.$procmux$883:
+      Old ports: A=8'00000000, B=8'11111111, Y=$flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$7_EN[7:0]$19
+      New ports: A=1'0, B=1'1, Y=$flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$7_EN[7:0]$19 [0]
+      New connections: $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$7_EN[7:0]$19 [7:1] = { $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$7_EN[7:0]$19 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$7_EN[7:0]$19 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$7_EN[7:0]$19 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$7_EN[7:0]$19 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$7_EN[7:0]$19 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$7_EN[7:0]$19 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$7_EN[7:0]$19 [0] }
+    Consolidated identical input bits for $mux cell $flatten\core.\regs.$procmux$886:
+      Old ports: A=8'00000000, B=8'11111111, Y=$flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$6_EN[7:0]$18
+      New ports: A=1'0, B=1'1, Y=$flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$6_EN[7:0]$18 [0]
+      New connections: $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$6_EN[7:0]$18 [7:1] = { $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$6_EN[7:0]$18 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$6_EN[7:0]$18 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$6_EN[7:0]$18 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$6_EN[7:0]$18 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$6_EN[7:0]$18 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$6_EN[7:0]$18 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$6_EN[7:0]$18 [0] }
+    Consolidated identical input bits for $mux cell $flatten\core.\regs.$procmux$889:
+      Old ports: A=8'00000000, B=8'11111111, Y=$flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$5_EN[7:0]$17
+      New ports: A=1'0, B=1'1, Y=$flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$5_EN[7:0]$17 [0]
+      New connections: $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$5_EN[7:0]$17 [7:1] = { $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$5_EN[7:0]$17 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$5_EN[7:0]$17 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$5_EN[7:0]$17 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$5_EN[7:0]$17 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$5_EN[7:0]$17 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$5_EN[7:0]$17 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$5_EN[7:0]$17 [0] }
+    Consolidated identical input bits for $mux cell $flatten\core.\regs.$procmux$892:
+      Old ports: A=8'00000000, B=8'11111111, Y=$flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$4_EN[7:0]$16
+      New ports: A=1'0, B=1'1, Y=$flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$4_EN[7:0]$16 [0]
+      New connections: $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$4_EN[7:0]$16 [7:1] = { $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$4_EN[7:0]$16 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$4_EN[7:0]$16 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$4_EN[7:0]$16 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$4_EN[7:0]$16 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$4_EN[7:0]$16 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$4_EN[7:0]$16 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:18$4_EN[7:0]$16 [0] }
+    Consolidated identical input bits for $mux cell $flatten\fetch.$procmux$737:
+      Old ports: A=16'1111111111111111, B=16'0000000000000000, Y=$flatten\fetch.$procmux$737_Y
+      New ports: A=1'1, B=1'0, Y=$flatten\fetch.$procmux$737_Y [0]
+      New connections: $flatten\fetch.$procmux$737_Y [15:1] = { $flatten\fetch.$procmux$737_Y [0] $flatten\fetch.$procmux$737_Y [0] $flatten\fetch.$procmux$737_Y [0] $flatten\fetch.$procmux$737_Y [0] $flatten\fetch.$procmux$737_Y [0] $flatten\fetch.$procmux$737_Y [0] $flatten\fetch.$procmux$737_Y [0] $flatten\fetch.$procmux$737_Y [0] $flatten\fetch.$procmux$737_Y [0] $flatten\fetch.$procmux$737_Y [0] $flatten\fetch.$procmux$737_Y [0] $flatten\fetch.$procmux$737_Y [0] $flatten\fetch.$procmux$737_Y [0] $flatten\fetch.$procmux$737_Y [0] $flatten\fetch.$procmux$737_Y [0] }
+    Consolidated identical input bits for $mux cell $flatten\fetch.$procmux$755:
+      Old ports: A=4'1111, B=4'0000, Y=$flatten\fetch.$procmux$755_Y
+      New ports: A=1'1, B=1'0, Y=$flatten\fetch.$procmux$755_Y [0]
+      New connections: $flatten\fetch.$procmux$755_Y [3:1] = { $flatten\fetch.$procmux$755_Y [0] $flatten\fetch.$procmux$755_Y [0] $flatten\fetch.$procmux$755_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$683:
+      Old ports: A=8'00000000, B=8'11111111, Y=$procmux$683_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$683_Y [0]
+      New connections: $procmux$683_Y [7:1] = { $procmux$683_Y [0] $procmux$683_Y [0] $procmux$683_Y [0] $procmux$683_Y [0] $procmux$683_Y [0] $procmux$683_Y [0] $procmux$683_Y [0] }
+  Optimizing cells in module \soc_top.
+    Consolidated identical input bits for $mux cell $flatten\core.\regs.$procmux$895:
+      Old ports: A=$flatten\core.\regs.$2$memwr$\r$rtl/cpu_core.v:19$12_EN[7:0]$42, B=8'00000000, Y=$flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:19$12_EN[7:0]$26
+      New ports: A=$flatten\core.\regs.$procmux$850_Y [0], B=1'0, Y=$flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:19$12_EN[7:0]$26 [0]
+      New connections: $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:19$12_EN[7:0]$26 [7:1] = { $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:19$12_EN[7:0]$26 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:19$12_EN[7:0]$26 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:19$12_EN[7:0]$26 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:19$12_EN[7:0]$26 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:19$12_EN[7:0]$26 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:19$12_EN[7:0]$26 [0] $flatten\core.\regs.$0$memwr$\r$rtl/cpu_core.v:19$12_EN[7:0]$26 [0] }
+    Consolidated identical input bits for $mux cell $flatten\fetch.$procmux$800:
+      Old ports: A=$flatten\fetch.$2$memwr$\line$rtl/soc_top.v:19$581_EN[15:0]$618, B=16'0000000000000000, Y=$flatten\fetch.$0$memwr$\line$rtl/soc_top.v:19$581_EN[15:0]$597
+      New ports: A=$flatten\fetch.$procmux$737_Y [0], B=1'0, Y=$flatten\fetch.$0$memwr$\line$rtl/soc_top.v:19$581_EN[15:0]$597 [0]
+      New connections: $flatten\fetch.$0$memwr$\line$rtl/soc_top.v:19$581_EN[15:0]$597 [15:1] = { $flatten\fetch.$0$memwr$\line$rtl/soc_top.v:19$581_EN[15:0]$597 [0] $flatten\fetch.$0$memwr$\line$rtl/soc_top.v:19$581_EN[15:0]$597 [0] $flatten\fetch.$0$memwr$\line$rtl/soc_top.v:19$581_EN[15:0]$597 [0] $flatten\fetch.$0$memwr$\line$rtl/soc_top.v:19$581_EN[15:0]$597 [0] $flatten\fetch.$0$memwr$\line$rtl/soc_top.v:19$581_EN[15:0]$597 [0] $flatten\fetch.$0$memwr$\line$rtl/soc_top.v:19$581_EN[15:0]$597 [0] $flatten\fetch.$0$memwr$\line$rtl/soc_top.v:19$581_EN[15:0]$597 [0] $flatten\fetch.$0$memwr$\line$rtl/soc_top.v:19$581_EN[15:0]$597 [0] $flatten\fetch.$0$memwr$\line$rtl/soc_top.v:19$581_EN[15:0]$597 [0] $flatten\fetch.$0$memwr$\line$rtl/soc_top.v:19$581_EN[15:0]$597 [0] $flatten\fetch.$0$memwr$\line$rtl/soc_top.v:19$581_EN[15:0]$597 [0] $flatten\fetch.$0$memwr$\line$rtl/soc_top.v:19$581_EN[15:0]$597 [0] $flatten\fetch.$0$memwr$\line$rtl/soc_top.v:19$581_EN[15:0]$597 [0] $flatten\fetch.$0$memwr$\line$rtl/soc_top.v:19$581_EN[15:0]$597 [0] $flatten\fetch.$0$memwr$\line$rtl/soc_top.v:19$581_EN[15:0]$597 [0] }
+    Consolidated identical input bits for $mux cell $flatten\fetch.$procmux$809:
+      Old ports: A=$flatten\fetch.$2$memwr$\tag$rtl/soc_top.v:18$580_EN[3:0]$615, B=4'0000, Y=$flatten\fetch.$0$memwr$\tag$rtl/soc_top.v:18$580_EN[3:0]$594
+      New ports: A=$flatten\fetch.$procmux$755_Y [0], B=1'0, Y=$flatten\fetch.$0$memwr$\tag$rtl/soc_top.v:18$580_EN[3:0]$594 [0]
+      New connections: $flatten\fetch.$0$memwr$\tag$rtl/soc_top.v:18$580_EN[3:0]$594 [3:1] = { $flatten\fetch.$0$memwr$\tag$rtl/soc_top.v:18$580_EN[3:0]$594 [0] $flatten\fetch.$0$memwr$\tag$rtl/soc_top.v:18$580_EN[3:0]$594 [0] $flatten\fetch.$0$memwr$\tag$rtl/soc_top.v:18$580_EN[3:0]$594 [0] }
+    Consolidated identical input bits for $mux cell $procmux$701:
+      Old ports: A=$2$memwr$\ram$rtl/soc_top.v:53$173_EN[7:0]$194, B=8'00000000, Y=$0$memwr$\ram$rtl/soc_top.v:53$173_EN[7:0]$180
+      New ports: A=$procmux$683_Y [0], B=1'0, Y=$0$memwr$\ram$rtl/soc_top.v:53$173_EN[7:0]$180 [0]
+      New connections: $0$memwr$\ram$rtl/soc_top.v:53$173_EN[7:0]$180 [7:1] = { $0$memwr$\ram$rtl/soc_top.v:53$173_EN[7:0]$180 [0] $0$memwr$\ram$rtl/soc_top.v:53$173_EN[7:0]$180 [0] $0$memwr$\ram$rtl/soc_top.v:53$173_EN[7:0]$180 [0] $0$memwr$\ram$rtl/soc_top.v:53$173_EN[7:0]$180 [0] $0$memwr$\ram$rtl/soc_top.v:53$173_EN[7:0]$180 [0] $0$memwr$\ram$rtl/soc_top.v:53$173_EN[7:0]$180 [0] $0$memwr$\ram$rtl/soc_top.v:53$173_EN[7:0]$180 [0] }
+  Optimizing cells in module \soc_top.
+Performed a total of 16 changes.
+
+4.10.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\soc_top'.
+<suppressed ~33 debug messages>
+Removed a total of 11 cells.
+
+4.10.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \soc_top..
+Removed 0 unused cells and 30 unused wires.
+<suppressed ~1 debug messages>
+
+4.10.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module soc_top.
+
+4.10.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.10.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \soc_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~20 debug messages>
+
+4.10.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \soc_top.
+Performed a total of 0 changes.
+
+4.10.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\soc_top'.
+Removed a total of 0 cells.
+
+4.10.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.10.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \soc_top..
+
+4.10.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module soc_top.
+
+4.10.16. Finished OPT passes. (There is nothing left to do.)
+
+4.11. Executing FSM pass (extract and optimize FSM).
+
+4.11.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+4.11.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+4.11.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+4.11.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \soc_top..
+
+4.11.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+4.11.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+4.11.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+4.11.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+4.12. Executing OPT pass (performing simple optimizations).
+
+4.12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module soc_top.
+
+4.12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\soc_top'.
+Removed a total of 0 cells.
+
+4.12.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \soc_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~20 debug messages>
+
+4.12.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \soc_top.
+Performed a total of 0 changes.
+
+4.12.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\soc_top'.
+Removed a total of 0 cells.
+
+4.12.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$935 ($dff) from module soc_top (D = $procmux$714_Y, Q = \x, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$979 ($sdff) from module soc_top (D = \port_b, Q = \x).
+Adding SRST signal on $procdff$934 ($dff) from module soc_top (D = $procmux$719_Y, Q = \cmd, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$981 ($sdff) from module soc_top (D = \port_a, Q = \cmd).
+Adding SRST signal on $procdff$933 ($dff) from module soc_top (D = $procmux$709_Y, Q = \ack, rval = 1'0).
+Adding SRST signal on $procdff$932 ($dff) from module soc_top (D = $procmux$726_Y, Q = \port_d, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$986 ($sdff) from module soc_top (D = \core.a, Q = \port_d).
+Adding SRST signal on $procdff$931 ($dff) from module soc_top (D = $procmux$731_Y, Q = \y, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$988 ($sdff) from module soc_top (D = \port_c, Q = \y).
+Adding SRST signal on $flatten\fetch.$procdff$939 ($dff) from module soc_top (D = $flatten\fetch.$2$lookahead\present$587[3:0]$619, Q = \fetch.present, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:266:slice$990 ($sdff) from module soc_top (D = $flatten\fetch.$or$rtl/soc_top.v:0$628_Y, Q = \fetch.present).
+Adding SRST signal on $flatten\core.\counter.$procdff$966 ($dff) from module soc_top (D = $flatten\core.\counter.$procmux$906_Y, Q = \core.counter.pc, rval = 6'000000).
+Adding EN signal on $auto$ff.cc:266:slice$992 ($sdff) from module soc_top (D = $flatten\core.\counter.$procmux$906_Y, Q = \core.counter.pc).
+Adding SRST signal on $flatten\core.\control.$procdff$953 ($dff) from module soc_top (D = $flatten\core.\control.$procmux$836_Y, Q = \core.control.halted, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$996 ($sdff) from module soc_top (D = 1'1, Q = \core.control.halted).
+Adding SRST signal on $flatten\core.$procdff$951 ($dff) from module soc_top (D = $flatten\core.$procmux$831_Y, Q = \core.ir, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$998 ($sdff) from module soc_top (D = \core.instruction, Q = \core.ir).
+
+4.12.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \soc_top..
+Removed 17 unused cells and 17 unused wires.
+<suppressed ~18 debug messages>
+
+4.12.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module soc_top.
+<suppressed ~1 debug messages>
+
+4.12.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.12.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \soc_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~13 debug messages>
+
+4.12.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \soc_top.
+Performed a total of 0 changes.
+
+4.12.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\soc_top'.
+Removed a total of 0 cells.
+
+4.12.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.12.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \soc_top..
+
+4.12.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module soc_top.
+
+4.12.16. Finished OPT passes. (There is nothing left to do.)
+
+4.13. Executing WREDUCE pass (reducing word size of cells).
+Removed top 29 address bits (of 32) from memory init port soc_top.$flatten\core.\regs.$auto$proc_memwr.cc:45:proc_memwr$970 (core.regs.r).
+Removed top 29 address bits (of 32) from memory init port soc_top.$flatten\core.\regs.$auto$proc_memwr.cc:45:proc_memwr$971 (core.regs.r).
+Removed top 29 address bits (of 32) from memory init port soc_top.$flatten\core.\regs.$auto$proc_memwr.cc:45:proc_memwr$972 (core.regs.r).
+Removed top 29 address bits (of 32) from memory init port soc_top.$flatten\core.\regs.$auto$proc_memwr.cc:45:proc_memwr$973 (core.regs.r).
+Removed top 29 address bits (of 32) from memory init port soc_top.$flatten\core.\regs.$auto$proc_memwr.cc:45:proc_memwr$974 (core.regs.r).
+Removed top 29 address bits (of 32) from memory init port soc_top.$flatten\core.\regs.$auto$proc_memwr.cc:45:proc_memwr$975 (core.regs.r).
+Removed top 29 address bits (of 32) from memory init port soc_top.$flatten\core.\regs.$auto$proc_memwr.cc:45:proc_memwr$976 (core.regs.r).
+Removed top 29 address bits (of 32) from memory init port soc_top.$flatten\core.\regs.$auto$proc_memwr.cc:45:proc_memwr$977 (core.regs.r).
+Removed top 26 address bits (of 32) from memory init port soc_top.$flatten\fetch.$meminit$\rom$rtl/soc_top.v:0$630 (fetch.rom).
+Removed top 31 bits (of 32) from port B of cell soc_top.$ge$rtl/soc_top.v:50$186 ($ge).
+Removed top 29 bits (of 32) from port B of cell soc_top.$le$rtl/soc_top.v:50$188 ($le).
+Removed top 1 bits (of 4) from port B of cell soc_top.$flatten\core.\alu.$procmux$845_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell soc_top.$flatten\core.\alu.$procmux$846_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell soc_top.$flatten\core.\alu.$procmux$847_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell soc_top.$flatten\core.\alu.$procmux$848_CMP0 ($eq).
+Removed top 28 bits (of 32) from port B of cell soc_top.$flatten\core.\control.$ge$rtl/cpu_core.v:38$55 ($ge).
+Removed top 29 bits (of 32) from port B of cell soc_top.$flatten\core.\control.$ge$rtl/cpu_core.v:40$69 ($ge).
+Removed top 28 bits (of 32) from port B of cell soc_top.$flatten\core.\control.$le$rtl/cpu_core.v:40$70 ($le).
+Removed top 2 bits (of 4) from port B of cell soc_top.$flatten\core.\control.$eq$rtl/cpu_core.v:41$74 ($eq).
+Removed top 2 bits (of 4) from port B of cell soc_top.$flatten\core.$eq$rtl/cpu_core.v:58$86 ($eq).
+Removed top 3 bits (of 4) from port B of cell soc_top.$flatten\core.$eq$rtl/cpu_core.v:58$85 ($eq).
+Removed top 28 bits (of 32) from port Y of cell soc_top.$flatten\fetch.$shift$rtl/soc_top.v:0$625 ($shift).
+Removed top 29 bits (of 32) from port A of cell soc_top.$flatten\fetch.$neg$rtl/soc_top.v:0$621 ($neg).
+Converting cell soc_top.$flatten\fetch.$neg$rtl/soc_top.v:0$621 ($neg) from signed to unsigned.
+Removed top 1 bits (of 3) from port A of cell soc_top.$flatten\fetch.$neg$rtl/soc_top.v:0$621 ($neg).
+Removed top 28 bits (of 32) from wire soc_top.$flatten\fetch.$shift$rtl/soc_top.v:0$625_Y.
+
+4.14. Executing PEEPOPT pass (run peephole optimizers).
+
+4.15. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \soc_top..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+4.16. Executing SHARE pass (SAT-based resource sharing).
+Found 2 cells in module soc_top that may be considered for resource sharing.
+  Analyzing resource sharing options for $memrd$\ram$rtl/soc_top.v:33$174 ($memrd):
+    Found 1 activation_patterns using ctrl signal { $flatten\core.$eq$rtl/cpu_core.v:58$85_Y $flatten\core.$eq$rtl/cpu_core.v:58$86_Y $flatten\core.\regs.$logic_and$rtl/cpu_core.v:19$39_Y \core.alu.b [7] \reset }.
+    No candidates found.
+  Analyzing resource sharing options for $flatten\fetch.$memrd$\rom$rtl/soc_top.v:19$629 ($memrd):
+    Found 1 activation_patterns using ctrl signal { \core.hit \reset }.
+    No candidates found.
+
+4.17. Executing TECHMAP pass (map to technology primitives).
+
+4.17.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/cmp2lut.v
+Parsing Verilog input from `/usr/bin/../share/yosys/cmp2lut.v' to AST representation.
+Generating RTLIL representation for module `\_90_lut_cmp_'.
+Successfully finished Verilog frontend.
+
+4.17.2. Continuing TECHMAP pass.
+Using template $paramod$76793f24e0f0624881cc57d2fe39ed44946fc7c6\_90_lut_cmp_ for cells of type $ge.
+Using template $paramod$b3d49a3939f549699a90aacd40babab33a159b4f\_90_lut_cmp_ for cells of type $ge.
+Using template $paramod$8b5c83b91d9dbe18209528e37f0bd7eb60d3b910\_90_lut_cmp_ for cells of type $le.
+No more expansions possible.
+<suppressed ~178 debug messages>
+
+4.18. Executing OPT_EXPR pass (perform const folding).
+Optimizing module soc_top.
+
+4.19. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \soc_top..
+Removed 0 unused cells and 9 unused wires.
+<suppressed ~1 debug messages>
+
+4.20. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module soc_top:
+  creating $macc model for $flatten\core.\alu.$add$rtl/cpu_core.v:24$44 ($add).
+  creating $macc model for $flatten\core.\alu.$sub$rtl/cpu_core.v:25$45 ($sub).
+  creating $macc model for $flatten\core.\counter.$add$rtl/cpu_core.v:8$3 ($add).
+  creating $macc model for $flatten\fetch.$neg$rtl/soc_top.v:0$621 ($neg).
+  creating $alu model for $macc $flatten\fetch.$neg$rtl/soc_top.v:0$621.
+  creating $alu model for $macc $flatten\core.\counter.$add$rtl/cpu_core.v:8$3.
+  creating $alu model for $macc $flatten\core.\alu.$sub$rtl/cpu_core.v:25$45.
+  creating $alu model for $macc $flatten\core.\alu.$add$rtl/cpu_core.v:24$44.
+  creating $alu model for $flatten\core.$lt$rtl/cpu_core.v:60$90 ($lt): merged with $flatten\core.\alu.$sub$rtl/cpu_core.v:25$45.
+  creating $alu model for $ge$rtl/soc_top.v:50$186 ($ge): new $alu
+  creating $alu model for $le$rtl/soc_top.v:50$188 ($le): new $alu
+  creating $alu model for $flatten\core.$eq$rtl/cpu_core.v:60$89 ($eq): merged with $flatten\core.\alu.$sub$rtl/cpu_core.v:25$45.
+  creating $alu cell for $le$rtl/soc_top.v:50$188: $auto$alumacc.cc:485:replace_alu$1010
+  creating $alu cell for $ge$rtl/soc_top.v:50$186: $auto$alumacc.cc:485:replace_alu$1023
+  creating $alu cell for $flatten\core.\alu.$add$rtl/cpu_core.v:24$44: $auto$alumacc.cc:485:replace_alu$1032
+  creating $alu cell for $flatten\core.\alu.$sub$rtl/cpu_core.v:25$45, $flatten\core.$lt$rtl/cpu_core.v:60$90, $flatten\core.$eq$rtl/cpu_core.v:60$89: $auto$alumacc.cc:485:replace_alu$1035
+  creating $alu cell for $flatten\core.\counter.$add$rtl/cpu_core.v:8$3: $auto$alumacc.cc:485:replace_alu$1042
+  creating $alu cell for $flatten\fetch.$neg$rtl/soc_top.v:0$621: $auto$alumacc.cc:485:replace_alu$1045
+  created 6 $alu and 0 $macc cells.
+
+4.21. Executing OPT pass (performing simple optimizations).
+
+4.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module soc_top.
+
+4.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\soc_top'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+4.21.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \soc_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~13 debug messages>
+
+4.21.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \soc_top.
+Performed a total of 0 changes.
+
+4.21.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\soc_top'.
+Removed a total of 0 cells.
+
+4.21.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.21.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \soc_top..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~1 debug messages>
+
+4.21.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module soc_top.
+
+4.21.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.21.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \soc_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~13 debug messages>
+
+4.21.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \soc_top.
+Performed a total of 0 changes.
+
+4.21.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\soc_top'.
+Removed a total of 0 cells.
+
+4.21.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.21.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \soc_top..
+
+4.21.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module soc_top.
+
+4.21.16. Finished OPT passes. (There is nothing left to do.)
+
+4.22. Executing MEMORY pass.
+
+4.22.1. Executing OPT_MEM pass (optimize memories).
+soc_top.fetch.rom: removing const-0 lane 5
+Performed a total of 1 transformations.
+
+4.22.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 28 transformations.
+
+4.22.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing soc_top.core.regs.r write port 0.
+  Analyzing soc_top.core.regs.r write port 1.
+  Analyzing soc_top.core.regs.r write port 2.
+  Analyzing soc_top.core.regs.r write port 3.
+  Analyzing soc_top.core.regs.r write port 4.
+  Analyzing soc_top.core.regs.r write port 5.
+  Analyzing soc_top.core.regs.r write port 6.
+  Analyzing soc_top.core.regs.r write port 7.
+  Analyzing soc_top.core.regs.r write port 8.
+  Analyzing soc_top.fetch.line write port 0.
+  Analyzing soc_top.fetch.tag write port 0.
+  Analyzing soc_top.ram write port 0.
+
+4.22.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+4.22.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\core.regs.r'[0] in module `\soc_top': no output FF found.
+Checking read port `\core.regs.r'[1] in module `\soc_top': no output FF found.
+Checking read port `\fetch.line'[0] in module `\soc_top': merging output FF to cell.
+    Write port 0: don't care on collision.
+Checking read port `\fetch.rom'[0] in module `\soc_top': no output FF found.
+Checking read port `\fetch.tag'[0] in module `\soc_top': no output FF found.
+Checking read port `\ram'[0] in module `\soc_top': no output FF found.
+Checking read port address `\core.regs.r'[0] in module `\soc_top': no address FF found.
+Checking read port address `\core.regs.r'[1] in module `\soc_top': no address FF found.
+Checking read port address `\fetch.rom'[0] in module `\soc_top': merged address FF to cell.
+Checking read port address `\fetch.tag'[0] in module `\soc_top': merged address FF to cell.
+Checking read port address `\ram'[0] in module `\soc_top': no address FF found.
+
+4.22.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \soc_top..
+Removed 1 unused cells and 19 unused wires.
+<suppressed ~5 debug messages>
+
+4.22.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+Consolidating read ports of memory soc_top.core.regs.r by address:
+Consolidating write ports of memory soc_top.core.regs.r by address:
+  Merging ports 0, 1 (address 3'000).
+  Merging ports 0, 2 (address 3'000).
+  Merging ports 0, 3 (address 3'000).
+  Merging ports 0, 4 (address 3'000).
+  Merging ports 6, 7 (address 3'110).
+Consolidating write ports of memory soc_top.core.regs.r by address:
+  Merging ports 1, 2 (address 3'101).
+Consolidating write ports of memory soc_top.core.regs.r by address:
+Consolidating write ports of memory soc_top.core.regs.r using sat-based resource sharing:
+
+4.22.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+4.22.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \soc_top..
+
+4.22.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.23. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \soc_top..
+
+4.24. Executing MEMORY_LIBMAP pass (mapping memories to cells).
+using FF mapping for memory soc_top.core.regs.r
+using FF mapping for memory soc_top.fetch.line
+using FF mapping for memory soc_top.fetch.rom
+using FF mapping for memory soc_top.fetch.tag
+using FF mapping for memory soc_top.ram
+<suppressed ~217 debug messages>
+
+4.25. Executing TECHMAP pass (map to technology primitives).
+
+4.25.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/ice40/brams_map.v
+Parsing Verilog input from `/usr/bin/../share/yosys/ice40/brams_map.v' to AST representation.
+Generating RTLIL representation for module `\$__ICE40_RAM4K_'.
+Successfully finished Verilog frontend.
+
+4.25.2. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/ice40/spram_map.v
+Parsing Verilog input from `/usr/bin/../share/yosys/ice40/spram_map.v' to AST representation.
+Generating RTLIL representation for module `\$__ICE40_SPRAM_'.
+Successfully finished Verilog frontend.
+
+4.25.3. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+4.26. Executing ICE40_BRAMINIT pass.
+
+4.27. Executing OPT pass (performing simple optimizations).
+
+4.27.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module soc_top.
+<suppressed ~21 debug messages>
+
+4.27.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\soc_top'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+4.27.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.27.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \soc_top..
+Removed 1 unused cells and 21 unused wires.
+<suppressed ~2 debug messages>
+
+4.27.5. Finished fast OPT passes.
+
+4.28. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \core.regs.r in module \soc_top:
+  created 8 $dff cells and 0 static cells of width 8.
+  read interface: 0 $dff and 14 $mux cells.
+  write interface: 24 write mux blocks.
+Mapping memory \fetch.line in module \soc_top:
+  created 4 $dff cells and 0 static cells of width 16.
+Extracted data FF from read port 0 of soc_top.fetch.line: $\fetch.line$rdreg[0]
+  read interface: 1 $dff and 3 $mux cells.
+  write interface: 4 write mux blocks.
+Mapping memory \fetch.rom in module \soc_top:
+  created 64 $dff cells and 0 static cells of width 15.
+Extracted data FF from read port 0 of soc_top.fetch.rom: $\fetch.rom$rdreg[0]
+  read interface: 1 $dff and 63 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory \fetch.tag in module \soc_top:
+  created 4 $dff cells and 0 static cells of width 4.
+Extracted addr FF from read port 0 of soc_top.fetch.tag: $\fetch.tag$rdreg[0]
+  read interface: 1 $dff and 3 $mux cells.
+  write interface: 4 write mux blocks.
+Mapping memory \ram in module \soc_top:
+  created 128 $dff cells and 0 static cells of width 8.
+  read interface: 0 $dff and 127 $mux cells.
+  write interface: 128 write mux blocks.
+
+4.29. Executing OPT pass (performing simple optimizations).
+
+4.29.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module soc_top.
+<suppressed ~85 debug messages>
+
+4.29.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\soc_top'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+4.29.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \soc_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~156 debug messages>
+
+4.29.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \soc_top.
+    Consolidated identical input bits for $mux cell $memory\fetch.rom$rdmux[0][5][13]$1485:
+      Old ports: A=15'000101001000001, B=15'101000000000100, Y=$memory\fetch.rom$rdmux[0][4][6]$b$1418
+      New ports: A=2'01, B=2'10, Y={ $memory\fetch.rom$rdmux[0][4][6]$b$1418 [2] $memory\fetch.rom$rdmux[0][4][6]$b$1418 [0] }
+      New connections: { $memory\fetch.rom$rdmux[0][4][6]$b$1418 [14:3] $memory\fetch.rom$rdmux[0][4][6]$b$1418 [1] } = { $memory\fetch.rom$rdmux[0][4][6]$b$1418 [2] 1'0 $memory\fetch.rom$rdmux[0][4][6]$b$1418 [2] $memory\fetch.rom$rdmux[0][4][6]$b$1418 [0] 1'0 $memory\fetch.rom$rdmux[0][4][6]$b$1418 [0] 2'00 $memory\fetch.rom$rdmux[0][4][6]$b$1418 [0] 4'0000 }
+    Consolidated identical input bits for $mux cell $memory\fetch.rom$rdmux[0][5][12]$1482:
+      Old ports: A=15'011111011100000, B=15'001111010000000, Y=$memory\fetch.rom$rdmux[0][4][6]$a$1417
+      New ports: A=1'1, B=1'0, Y=$memory\fetch.rom$rdmux[0][4][6]$a$1417 [5]
+      New connections: { $memory\fetch.rom$rdmux[0][4][6]$a$1417 [14:6] $memory\fetch.rom$rdmux[0][4][6]$a$1417 [4:0] } = { 1'0 $memory\fetch.rom$rdmux[0][4][6]$a$1417 [5] 6'111101 $memory\fetch.rom$rdmux[0][4][6]$a$1417 [5] 5'00000 }
+    Consolidated identical input bits for $mux cell $memory\fetch.rom$rdmux[0][5][11]$1479:
+      Old ports: A=15'011011011100000, B=15'101000000011001, Y=$memory\fetch.rom$rdmux[0][4][5]$b$1415
+      New ports: A=2'10, B=2'01, Y={ $memory\fetch.rom$rdmux[0][4][5]$b$1415 [5] $memory\fetch.rom$rdmux[0][4][5]$b$1415 [0] }
+      New connections: { $memory\fetch.rom$rdmux[0][4][5]$b$1415 [14:6] $memory\fetch.rom$rdmux[0][4][5]$b$1415 [4:1] } = { $memory\fetch.rom$rdmux[0][4][5]$b$1415 [0] $memory\fetch.rom$rdmux[0][4][5]$b$1415 [5] 2'10 $memory\fetch.rom$rdmux[0][4][5]$b$1415 [5] $memory\fetch.rom$rdmux[0][4][5]$b$1415 [5] 1'0 $memory\fetch.rom$rdmux[0][4][5]$b$1415 [5] $memory\fetch.rom$rdmux[0][4][5]$b$1415 [5] $memory\fetch.rom$rdmux[0][4][5]$b$1415 [0] $memory\fetch.rom$rdmux[0][4][5]$b$1415 [0] 2'00 }
+    Consolidated identical input bits for $mux cell $memory\fetch.rom$rdmux[0][5][10]$1476:
+      Old ports: A=15'010111011100000, B=15'101000000011001, Y=$memory\fetch.rom$rdmux[0][4][5]$a$1414
+      New ports: A=2'10, B=2'01, Y={ $memory\fetch.rom$rdmux[0][4][5]$a$1414 [5] $memory\fetch.rom$rdmux[0][4][5]$a$1414 [0] }
+      New connections: { $memory\fetch.rom$rdmux[0][4][5]$a$1414 [14:6] $memory\fetch.rom$rdmux[0][4][5]$a$1414 [4:1] } = { $memory\fetch.rom$rdmux[0][4][5]$a$1414 [0] $memory\fetch.rom$rdmux[0][4][5]$a$1414 [5] $memory\fetch.rom$rdmux[0][4][5]$a$1414 [0] $memory\fetch.rom$rdmux[0][4][5]$a$1414 [5] $memory\fetch.rom$rdmux[0][4][5]$a$1414 [5] $memory\fetch.rom$rdmux[0][4][5]$a$1414 [5] 1'0 $memory\fetch.rom$rdmux[0][4][5]$a$1414 [5] $memory\fetch.rom$rdmux[0][4][5]$a$1414 [5] $memory\fetch.rom$rdmux[0][4][5]$a$1414 [0] $memory\fetch.rom$rdmux[0][4][5]$a$1414 [0] 2'00 }
+    Consolidated identical input bits for $mux cell $memory\fetch.rom$rdmux[0][5][9]$1473:
+      Old ports: A=15'010011011100000, B=15'101000000011001, Y=$memory\fetch.rom$rdmux[0][4][4]$b$1412
+      New ports: A=2'10, B=2'01, Y={ $memory\fetch.rom$rdmux[0][4][4]$b$1412 [5] $memory\fetch.rom$rdmux[0][4][4]$b$1412 [0] }
+      New connections: { $memory\fetch.rom$rdmux[0][4][4]$b$1412 [14:6] $memory\fetch.rom$rdmux[0][4][4]$b$1412 [4:1] } = { $memory\fetch.rom$rdmux[0][4][4]$b$1412 [0] $memory\fetch.rom$rdmux[0][4][4]$b$1412 [5] $memory\fetch.rom$rdmux[0][4][4]$b$1412 [0] 1'0 $memory\fetch.rom$rdmux[0][4][4]$b$1412 [5] $memory\fetch.rom$rdmux[0][4][4]$b$1412 [5] 1'0 $memory\fetch.rom$rdmux[0][4][4]$b$1412 [5] $memory\fetch.rom$rdmux[0][4][4]$b$1412 [5] $memory\fetch.rom$rdmux[0][4][4]$b$1412 [0] $memory\fetch.rom$rdmux[0][4][4]$b$1412 [0] 2'00 }
+    Consolidated identical input bits for $mux cell $memory\fetch.rom$rdmux[0][5][8]$1470:
+      Old ports: A=15'100011011100000, B=15'101000000011001, Y=$memory\fetch.rom$rdmux[0][4][4]$a$1411
+      New ports: A=2'10, B=2'01, Y={ $memory\fetch.rom$rdmux[0][4][4]$a$1411 [5] $memory\fetch.rom$rdmux[0][4][4]$a$1411 [0] }
+      New connections: { $memory\fetch.rom$rdmux[0][4][4]$a$1411 [14:6] $memory\fetch.rom$rdmux[0][4][4]$a$1411 [4:1] } = { 2'10 $memory\fetch.rom$rdmux[0][4][4]$a$1411 [0] 1'0 $memory\fetch.rom$rdmux[0][4][4]$a$1411 [5] $memory\fetch.rom$rdmux[0][4][4]$a$1411 [5] 1'0 $memory\fetch.rom$rdmux[0][4][4]$a$1411 [5] $memory\fetch.rom$rdmux[0][4][4]$a$1411 [5] $memory\fetch.rom$rdmux[0][4][4]$a$1411 [0] $memory\fetch.rom$rdmux[0][4][4]$a$1411 [0] 2'00 }
+    Consolidated identical input bits for $mux cell $memory\fetch.rom$rdmux[0][5][7]$1467:
+      Old ports: A=15'000101000000100, B=15'101110101011000, Y=$memory\fetch.rom$rdmux[0][4][3]$b$1409
+      New ports: A=2'01, B=2'10, Y=$memory\fetch.rom$rdmux[0][4][3]$b$1409 [3:2]
+      New connections: { $memory\fetch.rom$rdmux[0][4][3]$b$1409 [14:4] $memory\fetch.rom$rdmux[0][4][3]$b$1409 [1:0] } = { $memory\fetch.rom$rdmux[0][4][3]$b$1409 [3] 1'0 $memory\fetch.rom$rdmux[0][4][3]$b$1409 [3] 1'1 $memory\fetch.rom$rdmux[0][4][3]$b$1409 [3:2] $memory\fetch.rom$rdmux[0][4][3]$b$1409 [3] 1'0 $memory\fetch.rom$rdmux[0][4][3]$b$1409 [3] 1'0 $memory\fetch.rom$rdmux[0][4][3]$b$1409 [3] 2'00 }
+    Consolidated identical input bits for $mux cell $memory\fetch.rom$rdmux[0][5][6]$1464:
+      Old ports: A=15'000101000000011, B=15'101110101010110, Y=$memory\fetch.rom$rdmux[0][4][3]$a$1408
+      New ports: A=2'01, B=2'10, Y={ $memory\fetch.rom$rdmux[0][4][3]$a$1408 [2] $memory\fetch.rom$rdmux[0][4][3]$a$1408 [0] }
+      New connections: { $memory\fetch.rom$rdmux[0][4][3]$a$1408 [14:3] $memory\fetch.rom$rdmux[0][4][3]$a$1408 [1] } = { $memory\fetch.rom$rdmux[0][4][3]$a$1408 [2] 1'0 $memory\fetch.rom$rdmux[0][4][3]$a$1408 [2] 1'1 $memory\fetch.rom$rdmux[0][4][3]$a$1408 [2] $memory\fetch.rom$rdmux[0][4][3]$a$1408 [0] $memory\fetch.rom$rdmux[0][4][3]$a$1408 [2] 1'0 $memory\fetch.rom$rdmux[0][4][3]$a$1408 [2] 1'0 $memory\fetch.rom$rdmux[0][4][3]$a$1408 [2] 2'01 }
+    Consolidated identical input bits for $mux cell $memory\fetch.rom$rdmux[0][5][5]$1461:
+      Old ports: A=15'000101000000010, B=15'101110101010100, Y=$memory\fetch.rom$rdmux[0][4][2]$b$1406
+      New ports: A=2'01, B=2'10, Y=$memory\fetch.rom$rdmux[0][4][2]$b$1406 [2:1]
+      New connections: { $memory\fetch.rom$rdmux[0][4][2]$b$1406 [14:3] $memory\fetch.rom$rdmux[0][4][2]$b$1406 [0] } = { $memory\fetch.rom$rdmux[0][4][2]$b$1406 [2] 1'0 $memory\fetch.rom$rdmux[0][4][2]$b$1406 [2] 1'1 $memory\fetch.rom$rdmux[0][4][2]$b$1406 [2:1] $memory\fetch.rom$rdmux[0][4][2]$b$1406 [2] 1'0 $memory\fetch.rom$rdmux[0][4][2]$b$1406 [2] 1'0 $memory\fetch.rom$rdmux[0][4][2]$b$1406 [2] 2'00 }
+    Consolidated identical input bits for $mux cell $memory\fetch.rom$rdmux[0][5][4]$1458:
+      Old ports: A=15'000101000000001, B=15'101110101010010, Y=$memory\fetch.rom$rdmux[0][4][2]$a$1405
+      New ports: A=2'01, B=2'10, Y=$memory\fetch.rom$rdmux[0][4][2]$a$1405 [1:0]
+      New connections: $memory\fetch.rom$rdmux[0][4][2]$a$1405 [14:2] = { $memory\fetch.rom$rdmux[0][4][2]$a$1405 [1] 1'0 $memory\fetch.rom$rdmux[0][4][2]$a$1405 [1] 1'1 $memory\fetch.rom$rdmux[0][4][2]$a$1405 [1:0] $memory\fetch.rom$rdmux[0][4][2]$a$1405 [1] 1'0 $memory\fetch.rom$rdmux[0][4][2]$a$1405 [1] 1'0 $memory\fetch.rom$rdmux[0][4][2]$a$1405 [1] 2'00 }
+    Consolidated identical input bits for $mux cell $memory\fetch.rom$rdmux[0][5][3]$1455:
+      Old ports: A=15'001011001000000, B=15'001011101100000, Y=$memory\fetch.rom$rdmux[0][4][1]$b$1403
+      New ports: A=1'0, B=1'1, Y=$memory\fetch.rom$rdmux[0][4][1]$b$1403 [5]
+      New connections: { $memory\fetch.rom$rdmux[0][4][1]$b$1403 [14:6] $memory\fetch.rom$rdmux[0][4][1]$b$1403 [4:0] } = { 6'001011 $memory\fetch.rom$rdmux[0][4][1]$b$1403 [5] 7'0100000 }
+    Consolidated identical input bits for $mux cell $memory\fetch.rom$rdmux[0][5][2]$1452:
+      Old ports: A=15'001010100100000, B=15'101110100000100, Y=$memory\fetch.rom$rdmux[0][4][1]$a$1402
+      New ports: A=2'10, B=2'01, Y={ $memory\fetch.rom$rdmux[0][4][1]$a$1402 [5] $memory\fetch.rom$rdmux[0][4][1]$a$1402 [2] }
+      New connections: { $memory\fetch.rom$rdmux[0][4][1]$a$1402 [14:6] $memory\fetch.rom$rdmux[0][4][1]$a$1402 [4:3] $memory\fetch.rom$rdmux[0][4][1]$a$1402 [1:0] } = { $memory\fetch.rom$rdmux[0][4][1]$a$1402 [2] 2'01 $memory\fetch.rom$rdmux[0][4][1]$a$1402 [2] 9'101000000 }
+    Consolidated identical input bits for $mux cell $memory\fetch.rom$rdmux[0][5][1]$1449:
+      Old ports: A=15'000101101000010, B=15'000110001000011, Y=$memory\fetch.rom$rdmux[0][4][0]$b$1400
+      New ports: A=2'10, B=2'01, Y={ $memory\fetch.rom$rdmux[0][4][0]$b$1400 [8] $memory\fetch.rom$rdmux[0][4][0]$b$1400 [0] }
+      New connections: { $memory\fetch.rom$rdmux[0][4][0]$b$1400 [14:9] $memory\fetch.rom$rdmux[0][4][0]$b$1400 [7:1] } = { 4'0001 $memory\fetch.rom$rdmux[0][4][0]$b$1400 [0] $memory\fetch.rom$rdmux[0][4][0]$b$1400 [8] 7'0100001 }
+    Consolidated identical input bits for $mux cell $memory\fetch.rom$rdmux[0][5][0]$1446:
+      Old ports: A=15'000100101000000, B=15'000101001000001, Y=$memory\fetch.rom$rdmux[0][4][0]$a$1399
+      New ports: A=2'10, B=2'01, Y={ $memory\fetch.rom$rdmux[0][4][0]$a$1399 [8] $memory\fetch.rom$rdmux[0][4][0]$a$1399 [0] }
+      New connections: { $memory\fetch.rom$rdmux[0][4][0]$a$1399 [14:9] $memory\fetch.rom$rdmux[0][4][0]$a$1399 [7:1] } = { 5'00010 $memory\fetch.rom$rdmux[0][4][0]$a$1399 [0] 7'0100000 }
+  Optimizing cells in module \soc_top.
+    Consolidated identical input bits for $mux cell $memory\fetch.rom$rdmux[0][4][6]$1416:
+      Old ports: A=$memory\fetch.rom$rdmux[0][4][6]$a$1417, B=$memory\fetch.rom$rdmux[0][4][6]$b$1418, Y=$memory\fetch.rom$rdmux[0][3][3]$a$1384
+      New ports: A={ 3'111 $memory\fetch.rom$rdmux[0][4][6]$a$1417 [5] $memory\fetch.rom$rdmux[0][4][6]$a$1417 [5] 2'00 }, B={ $memory\fetch.rom$rdmux[0][4][6]$b$1418 [2] $memory\fetch.rom$rdmux[0][4][6]$b$1418 [0] 1'0 $memory\fetch.rom$rdmux[0][4][6]$b$1418 [0] 1'0 $memory\fetch.rom$rdmux[0][4][6]$b$1418 [2] $memory\fetch.rom$rdmux[0][4][6]$b$1418 [0] }, Y={ $memory\fetch.rom$rdmux[0][3][3]$a$1384 [12] $memory\fetch.rom$rdmux[0][3][3]$a$1384 [9] $memory\fetch.rom$rdmux[0][3][3]$a$1384 [7:5] $memory\fetch.rom$rdmux[0][3][3]$a$1384 [2] $memory\fetch.rom$rdmux[0][3][3]$a$1384 [0] }
+      New connections: { $memory\fetch.rom$rdmux[0][3][3]$a$1384 [14:13] $memory\fetch.rom$rdmux[0][3][3]$a$1384 [11:10] $memory\fetch.rom$rdmux[0][3][3]$a$1384 [8] $memory\fetch.rom$rdmux[0][3][3]$a$1384 [4:3] $memory\fetch.rom$rdmux[0][3][3]$a$1384 [1] } = { $memory\fetch.rom$rdmux[0][3][3]$a$1384 [2] $memory\fetch.rom$rdmux[0][3][3]$a$1384 [5] $memory\fetch.rom$rdmux[0][3][3]$a$1384 [9] $memory\fetch.rom$rdmux[0][3][3]$a$1384 [7] 4'0000 }
+    Consolidated identical input bits for $mux cell $memory\fetch.rom$rdmux[0][4][5]$1413:
+      Old ports: A=$memory\fetch.rom$rdmux[0][4][5]$a$1414, B=$memory\fetch.rom$rdmux[0][4][5]$b$1415, Y=$memory\fetch.rom$rdmux[0][3][2]$b$1382
+      New ports: A={ $memory\fetch.rom$rdmux[0][4][5]$a$1414 [0] $memory\fetch.rom$rdmux[0][4][5]$a$1414 [5] $memory\fetch.rom$rdmux[0][4][5]$a$1414 [5] $memory\fetch.rom$rdmux[0][4][5]$a$1414 [0] }, B={ 2'10 $memory\fetch.rom$rdmux[0][4][5]$b$1415 [5] $memory\fetch.rom$rdmux[0][4][5]$b$1415 [0] }, Y={ $memory\fetch.rom$rdmux[0][3][2]$b$1382 [12:11] $memory\fetch.rom$rdmux[0][3][2]$b$1382 [5] $memory\fetch.rom$rdmux[0][3][2]$b$1382 [0] }
+      New connections: { $memory\fetch.rom$rdmux[0][3][2]$b$1382 [14:13] $memory\fetch.rom$rdmux[0][3][2]$b$1382 [10:6] $memory\fetch.rom$rdmux[0][3][2]$b$1382 [4:1] } = { $memory\fetch.rom$rdmux[0][3][2]$b$1382 [0] $memory\fetch.rom$rdmux[0][3][2]$b$1382 [5] $memory\fetch.rom$rdmux[0][3][2]$b$1382 [5] $memory\fetch.rom$rdmux[0][3][2]$b$1382 [5] 1'0 $memory\fetch.rom$rdmux[0][3][2]$b$1382 [5] $memory\fetch.rom$rdmux[0][3][2]$b$1382 [5] $memory\fetch.rom$rdmux[0][3][2]$b$1382 [0] $memory\fetch.rom$rdmux[0][3][2]$b$1382 [0] 2'00 }
+    Consolidated identical input bits for $mux cell $memory\fetch.rom$rdmux[0][4][4]$1410:
+      Old ports: A=$memory\fetch.rom$rdmux[0][4][4]$a$1411, B=$memory\fetch.rom$rdmux[0][4][4]$b$1412, Y=$memory\fetch.rom$rdmux[0][3][2]$a$1381
+      New ports: A={ 2'10 $memory\fetch.rom$rdmux[0][4][4]$a$1411 [5] $memory\fetch.rom$rdmux[0][4][4]$a$1411 [0] }, B={ $memory\fetch.rom$rdmux[0][4][4]$b$1412 [0] $memory\fetch.rom$rdmux[0][4][4]$b$1412 [5] $memory\fetch.rom$rdmux[0][4][4]$b$1412 [5] $memory\fetch.rom$rdmux[0][4][4]$b$1412 [0] }, Y={ $memory\fetch.rom$rdmux[0][3][2]$a$1381 [14:13] $memory\fetch.rom$rdmux[0][3][2]$a$1381 [5] $memory\fetch.rom$rdmux[0][3][2]$a$1381 [0] }
+      New connections: { $memory\fetch.rom$rdmux[0][3][2]$a$1381 [12:6] $memory\fetch.rom$rdmux[0][3][2]$a$1381 [4:1] } = { $memory\fetch.rom$rdmux[0][3][2]$a$1381 [0] 1'0 $memory\fetch.rom$rdmux[0][3][2]$a$1381 [5] $memory\fetch.rom$rdmux[0][3][2]$a$1381 [5] 1'0 $memory\fetch.rom$rdmux[0][3][2]$a$1381 [5] $memory\fetch.rom$rdmux[0][3][2]$a$1381 [5] $memory\fetch.rom$rdmux[0][3][2]$a$1381 [0] $memory\fetch.rom$rdmux[0][3][2]$a$1381 [0] 2'00 }
+    Consolidated identical input bits for $mux cell $memory\fetch.rom$rdmux[0][4][3]$1407:
+      Old ports: A=$memory\fetch.rom$rdmux[0][4][3]$a$1408, B=$memory\fetch.rom$rdmux[0][4][3]$b$1409, Y=$memory\fetch.rom$rdmux[0][3][1]$b$1379
+      New ports: A={ $memory\fetch.rom$rdmux[0][4][3]$a$1408 [0] $memory\fetch.rom$rdmux[0][4][3]$a$1408 [2] 1'0 $memory\fetch.rom$rdmux[0][4][3]$a$1408 [2] 1'1 $memory\fetch.rom$rdmux[0][4][3]$a$1408 [0] }, B={ $memory\fetch.rom$rdmux[0][4][3]$b$1409 [2] $memory\fetch.rom$rdmux[0][4][3]$b$1409 [3] $memory\fetch.rom$rdmux[0][4][3]$b$1409 [3:2] 2'00 }, Y={ $memory\fetch.rom$rdmux[0][3][1]$b$1379 [9] $memory\fetch.rom$rdmux[0][3][1]$b$1379 [4:0] }
+      New connections: { $memory\fetch.rom$rdmux[0][3][1]$b$1379 [14:10] $memory\fetch.rom$rdmux[0][3][1]$b$1379 [8:5] } = { $memory\fetch.rom$rdmux[0][3][1]$b$1379 [4] 1'0 $memory\fetch.rom$rdmux[0][3][1]$b$1379 [4] 1'1 $memory\fetch.rom$rdmux[0][3][1]$b$1379 [4] $memory\fetch.rom$rdmux[0][3][1]$b$1379 [4] 1'0 $memory\fetch.rom$rdmux[0][3][1]$b$1379 [4] 1'0 }
+    Consolidated identical input bits for $mux cell $memory\fetch.rom$rdmux[0][4][2]$1404:
+      Old ports: A=$memory\fetch.rom$rdmux[0][4][2]$a$1405, B=$memory\fetch.rom$rdmux[0][4][2]$b$1406, Y=$memory\fetch.rom$rdmux[0][3][1]$a$1378
+      New ports: A={ $memory\fetch.rom$rdmux[0][4][2]$a$1405 [0] $memory\fetch.rom$rdmux[0][4][2]$a$1405 [1] 1'0 $memory\fetch.rom$rdmux[0][4][2]$a$1405 [1:0] }, B={ $memory\fetch.rom$rdmux[0][4][2]$b$1406 [1] $memory\fetch.rom$rdmux[0][4][2]$b$1406 [2] $memory\fetch.rom$rdmux[0][4][2]$b$1406 [2:1] 1'0 }, Y={ $memory\fetch.rom$rdmux[0][3][1]$a$1378 [9] $memory\fetch.rom$rdmux[0][3][1]$a$1378 [4] $memory\fetch.rom$rdmux[0][3][1]$a$1378 [2:0] }
+      New connections: { $memory\fetch.rom$rdmux[0][3][1]$a$1378 [14:10] $memory\fetch.rom$rdmux[0][3][1]$a$1378 [8:5] $memory\fetch.rom$rdmux[0][3][1]$a$1378 [3] } = { $memory\fetch.rom$rdmux[0][3][1]$a$1378 [4] 1'0 $memory\fetch.rom$rdmux[0][3][1]$a$1378 [4] 1'1 $memory\fetch.rom$rdmux[0][3][1]$a$1378 [4] $memory\fetch.rom$rdmux[0][3][1]$a$1378 [4] 1'0 $memory\fetch.rom$rdmux[0][3][1]$a$1378 [4] 2'00 }
+    Consolidated identical input bits for $mux cell $memory\fetch.rom$rdmux[0][4][1]$1401:
+      Old ports: A=$memory\fetch.rom$rdmux[0][4][1]$a$1402, B=$memory\fetch.rom$rdmux[0][4][1]$b$1403, Y=$memory\fetch.rom$rdmux[0][3][0]$b$1376
+      New ports: A={ 2'10 $memory\fetch.rom$rdmux[0][4][1]$a$1402 [5] $memory\fetch.rom$rdmux[0][4][1]$a$1402 [2] }, B={ $memory\fetch.rom$rdmux[0][4][1]$b$1403 [5] 1'1 $memory\fetch.rom$rdmux[0][4][1]$b$1403 [5] 1'0 }, Y={ $memory\fetch.rom$rdmux[0][3][0]$b$1376 [8] $memory\fetch.rom$rdmux[0][3][0]$b$1376 [6:5] $memory\fetch.rom$rdmux[0][3][0]$b$1376 [2] }
+      New connections: { $memory\fetch.rom$rdmux[0][3][0]$b$1376 [14:9] $memory\fetch.rom$rdmux[0][3][0]$b$1376 [7] $memory\fetch.rom$rdmux[0][3][0]$b$1376 [4:3] $memory\fetch.rom$rdmux[0][3][0]$b$1376 [1:0] } = { $memory\fetch.rom$rdmux[0][3][0]$b$1376 [2] 2'01 $memory\fetch.rom$rdmux[0][3][0]$b$1376 [2] 1'1 $memory\fetch.rom$rdmux[0][3][0]$b$1376 [6] 5'00000 }
+    Consolidated identical input bits for $mux cell $memory\fetch.rom$rdmux[0][4][0]$1398:
+      Old ports: A=$memory\fetch.rom$rdmux[0][4][0]$a$1399, B=$memory\fetch.rom$rdmux[0][4][0]$b$1400, Y=$memory\fetch.rom$rdmux[0][3][0]$a$1375
+      New ports: A={ 1'0 $memory\fetch.rom$rdmux[0][4][0]$a$1399 [0] $memory\fetch.rom$rdmux[0][4][0]$a$1399 [8] 1'0 $memory\fetch.rom$rdmux[0][4][0]$a$1399 [0] }, B={ $memory\fetch.rom$rdmux[0][4][0]$b$1400 [0] $memory\fetch.rom$rdmux[0][4][0]$b$1400 [8] $memory\fetch.rom$rdmux[0][4][0]$b$1400 [8] 1'1 $memory\fetch.rom$rdmux[0][4][0]$b$1400 [0] }, Y={ $memory\fetch.rom$rdmux[0][3][0]$a$1375 [10:8] $memory\fetch.rom$rdmux[0][3][0]$a$1375 [1:0] }
+      New connections: { $memory\fetch.rom$rdmux[0][3][0]$a$1375 [14:11] $memory\fetch.rom$rdmux[0][3][0]$a$1375 [7:2] } = 10'0001010000
+  Optimizing cells in module \soc_top.
+    Consolidated identical input bits for $mux cell $memory\fetch.rom$rdmux[0][3][3]$1383:
+      Old ports: A=$memory\fetch.rom$rdmux[0][3][3]$a$1384, B=15'000000000000000, Y=$memory\fetch.rom$rdmux[0][2][1]$b$1367
+      New ports: A={ $memory\fetch.rom$rdmux[0][3][3]$a$1384 [12] $memory\fetch.rom$rdmux[0][3][3]$a$1384 [9] $memory\fetch.rom$rdmux[0][3][3]$a$1384 [7:5] $memory\fetch.rom$rdmux[0][3][3]$a$1384 [2] $memory\fetch.rom$rdmux[0][3][3]$a$1384 [0] }, B=7'0000000, Y={ $memory\fetch.rom$rdmux[0][2][1]$b$1367 [12] $memory\fetch.rom$rdmux[0][2][1]$b$1367 [9] $memory\fetch.rom$rdmux[0][2][1]$b$1367 [7:5] $memory\fetch.rom$rdmux[0][2][1]$b$1367 [2] $memory\fetch.rom$rdmux[0][2][1]$b$1367 [0] }
+      New connections: { $memory\fetch.rom$rdmux[0][2][1]$b$1367 [14:13] $memory\fetch.rom$rdmux[0][2][1]$b$1367 [11:10] $memory\fetch.rom$rdmux[0][2][1]$b$1367 [8] $memory\fetch.rom$rdmux[0][2][1]$b$1367 [4:3] $memory\fetch.rom$rdmux[0][2][1]$b$1367 [1] } = { $memory\fetch.rom$rdmux[0][2][1]$b$1367 [2] $memory\fetch.rom$rdmux[0][2][1]$b$1367 [5] $memory\fetch.rom$rdmux[0][2][1]$b$1367 [9] $memory\fetch.rom$rdmux[0][2][1]$b$1367 [7] 4'0000 }
+    Consolidated identical input bits for $mux cell $memory\fetch.rom$rdmux[0][3][2]$1380:
+      Old ports: A=$memory\fetch.rom$rdmux[0][3][2]$a$1381, B=$memory\fetch.rom$rdmux[0][3][2]$b$1382, Y=$memory\fetch.rom$rdmux[0][2][1]$a$1366
+      New ports: A={ $memory\fetch.rom$rdmux[0][3][2]$a$1381 [14:13] $memory\fetch.rom$rdmux[0][3][2]$a$1381 [0] 1'0 $memory\fetch.rom$rdmux[0][3][2]$a$1381 [5] $memory\fetch.rom$rdmux[0][3][2]$a$1381 [0] }, B={ $memory\fetch.rom$rdmux[0][3][2]$b$1382 [0] $memory\fetch.rom$rdmux[0][3][2]$b$1382 [5] $memory\fetch.rom$rdmux[0][3][2]$b$1382 [12:11] $memory\fetch.rom$rdmux[0][3][2]$b$1382 [5] $memory\fetch.rom$rdmux[0][3][2]$b$1382 [0] }, Y={ $memory\fetch.rom$rdmux[0][2][1]$a$1366 [14:11] $memory\fetch.rom$rdmux[0][2][1]$a$1366 [5] $memory\fetch.rom$rdmux[0][2][1]$a$1366 [0] }
+      New connections: { $memory\fetch.rom$rdmux[0][2][1]$a$1366 [10:6] $memory\fetch.rom$rdmux[0][2][1]$a$1366 [4:1] } = { $memory\fetch.rom$rdmux[0][2][1]$a$1366 [5] $memory\fetch.rom$rdmux[0][2][1]$a$1366 [5] 1'0 $memory\fetch.rom$rdmux[0][2][1]$a$1366 [5] $memory\fetch.rom$rdmux[0][2][1]$a$1366 [5] $memory\fetch.rom$rdmux[0][2][1]$a$1366 [0] $memory\fetch.rom$rdmux[0][2][1]$a$1366 [0] 2'00 }
+    Consolidated identical input bits for $mux cell $memory\fetch.rom$rdmux[0][3][1]$1377:
+      Old ports: A=$memory\fetch.rom$rdmux[0][3][1]$a$1378, B=$memory\fetch.rom$rdmux[0][3][1]$b$1379, Y=$memory\fetch.rom$rdmux[0][2][0]$b$1364
+      New ports: A={ $memory\fetch.rom$rdmux[0][3][1]$a$1378 [9] $memory\fetch.rom$rdmux[0][3][1]$a$1378 [4] 1'0 $memory\fetch.rom$rdmux[0][3][1]$a$1378 [2:0] }, B={ $memory\fetch.rom$rdmux[0][3][1]$b$1379 [9] $memory\fetch.rom$rdmux[0][3][1]$b$1379 [4:0] }, Y={ $memory\fetch.rom$rdmux[0][2][0]$b$1364 [9] $memory\fetch.rom$rdmux[0][2][0]$b$1364 [4:0] }
+      New connections: { $memory\fetch.rom$rdmux[0][2][0]$b$1364 [14:10] $memory\fetch.rom$rdmux[0][2][0]$b$1364 [8:5] } = { $memory\fetch.rom$rdmux[0][2][0]$b$1364 [4] 1'0 $memory\fetch.rom$rdmux[0][2][0]$b$1364 [4] 1'1 $memory\fetch.rom$rdmux[0][2][0]$b$1364 [4] $memory\fetch.rom$rdmux[0][2][0]$b$1364 [4] 1'0 $memory\fetch.rom$rdmux[0][2][0]$b$1364 [4] 1'0 }
+    Consolidated identical input bits for $mux cell $memory\fetch.rom$rdmux[0][3][0]$1374:
+      Old ports: A=$memory\fetch.rom$rdmux[0][3][0]$a$1375, B=$memory\fetch.rom$rdmux[0][3][0]$b$1376, Y=$memory\fetch.rom$rdmux[0][2][0]$a$1363
+      New ports: A={ 2'01 $memory\fetch.rom$rdmux[0][3][0]$a$1375 [10:8] 3'100 $memory\fetch.rom$rdmux[0][3][0]$a$1375 [1:0] }, B={ 1'1 $memory\fetch.rom$rdmux[0][3][0]$b$1376 [2] 1'1 $memory\fetch.rom$rdmux[0][3][0]$b$1376 [6] $memory\fetch.rom$rdmux[0][3][0]$b$1376 [8] $memory\fetch.rom$rdmux[0][3][0]$b$1376 [6:5] $memory\fetch.rom$rdmux[0][3][0]$b$1376 [2] 2'00 }, Y={ $memory\fetch.rom$rdmux[0][2][0]$a$1363 [12:8] $memory\fetch.rom$rdmux[0][2][0]$a$1363 [6:5] $memory\fetch.rom$rdmux[0][2][0]$a$1363 [2:0] }
+      New connections: { $memory\fetch.rom$rdmux[0][2][0]$a$1363 [14:13] $memory\fetch.rom$rdmux[0][2][0]$a$1363 [7] $memory\fetch.rom$rdmux[0][2][0]$a$1363 [4:3] } = { $memory\fetch.rom$rdmux[0][2][0]$a$1363 [2] 4'0000 }
+  Optimizing cells in module \soc_top.
+    Consolidated identical input bits for $mux cell $memory\fetch.rom$rdmux[0][2][1]$1365:
+      Old ports: A=$memory\fetch.rom$rdmux[0][2][1]$a$1366, B=$memory\fetch.rom$rdmux[0][2][1]$b$1367, Y=$memory\fetch.rom$rdmux[0][1][0]$b$1358
+      New ports: A={ $memory\fetch.rom$rdmux[0][2][1]$a$1366 [14:11] $memory\fetch.rom$rdmux[0][2][1]$a$1366 [5] $memory\fetch.rom$rdmux[0][2][1]$a$1366 [5] $memory\fetch.rom$rdmux[0][2][1]$a$1366 [5] $memory\fetch.rom$rdmux[0][2][1]$a$1366 [5] $memory\fetch.rom$rdmux[0][2][1]$a$1366 [0] 1'0 $memory\fetch.rom$rdmux[0][2][1]$a$1366 [0] }, B={ $memory\fetch.rom$rdmux[0][2][1]$b$1367 [2] $memory\fetch.rom$rdmux[0][2][1]$b$1367 [5] $memory\fetch.rom$rdmux[0][2][1]$b$1367 [12] $memory\fetch.rom$rdmux[0][2][1]$b$1367 [9] $memory\fetch.rom$rdmux[0][2][1]$b$1367 [9] $memory\fetch.rom$rdmux[0][2][1]$b$1367 [7:5] 1'0 $memory\fetch.rom$rdmux[0][2][1]$b$1367 [2] $memory\fetch.rom$rdmux[0][2][1]$b$1367 [0] }, Y={ $memory\fetch.rom$rdmux[0][1][0]$b$1358 [14:11] $memory\fetch.rom$rdmux[0][1][0]$b$1358 [9] $memory\fetch.rom$rdmux[0][1][0]$b$1358 [7:5] $memory\fetch.rom$rdmux[0][1][0]$b$1358 [3:2] $memory\fetch.rom$rdmux[0][1][0]$b$1358 [0] }
+      New connections: { $memory\fetch.rom$rdmux[0][1][0]$b$1358 [10] $memory\fetch.rom$rdmux[0][1][0]$b$1358 [8] $memory\fetch.rom$rdmux[0][1][0]$b$1358 [4] $memory\fetch.rom$rdmux[0][1][0]$b$1358 [1] } = { $memory\fetch.rom$rdmux[0][1][0]$b$1358 [7] 1'0 $memory\fetch.rom$rdmux[0][1][0]$b$1358 [3] 1'0 }
+    Consolidated identical input bits for $mux cell $memory\fetch.rom$rdmux[0][2][0]$1362:
+      Old ports: A=$memory\fetch.rom$rdmux[0][2][0]$a$1363, B=$memory\fetch.rom$rdmux[0][2][0]$b$1364, Y=$memory\fetch.rom$rdmux[0][1][0]$a$1357
+      New ports: A={ $memory\fetch.rom$rdmux[0][2][0]$a$1363 [2] $memory\fetch.rom$rdmux[0][2][0]$a$1363 [12:8] $memory\fetch.rom$rdmux[0][2][0]$a$1363 [6:5] 2'00 $memory\fetch.rom$rdmux[0][2][0]$a$1363 [2:0] }, B={ $memory\fetch.rom$rdmux[0][2][0]$b$1364 [4] $memory\fetch.rom$rdmux[0][2][0]$b$1364 [4] 1'1 $memory\fetch.rom$rdmux[0][2][0]$b$1364 [4] $memory\fetch.rom$rdmux[0][2][0]$b$1364 [9] $memory\fetch.rom$rdmux[0][2][0]$b$1364 [4] $memory\fetch.rom$rdmux[0][2][0]$b$1364 [4] 1'0 $memory\fetch.rom$rdmux[0][2][0]$b$1364 [4:0] }, Y={ $memory\fetch.rom$rdmux[0][1][0]$a$1357 [14] $memory\fetch.rom$rdmux[0][1][0]$a$1357 [12:8] $memory\fetch.rom$rdmux[0][1][0]$a$1357 [6:0] }
+      New connections: { $memory\fetch.rom$rdmux[0][1][0]$a$1357 [13] $memory\fetch.rom$rdmux[0][1][0]$a$1357 [7] } = 2'00
+  Optimizing cells in module \soc_top.
+Performed a total of 27 changes.
+
+4.29.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\soc_top'.
+<suppressed ~30 debug messages>
+Removed a total of 10 cells.
+
+4.29.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $\fetch.rom$rdreg[0] ($dff) from module soc_top (D = $memory\fetch.rom$rdmux[0][0][0]$a$1354, Q = { $flatten\fetch.$0$memwr$\line$rtl/soc_top.v:19$581_DATA[15:0]$596 [15:6] $flatten\fetch.$0$memwr$\line$rtl/soc_top.v:19$581_DATA[15:0]$596 [4:0] }, rval = 15'000000000000000).
+Adding SRST signal on $\fetch.tag$rdreg[0] ($dff) from module soc_top (D = $auto$rtlil.cc:2498:Mux$1079, Q = $\fetch.tag$rdreg[0]$q, rval = 2'00).
+
+4.29.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \soc_top..
+Removed 2 unused cells and 449 unused wires.
+<suppressed ~3 debug messages>
+
+4.29.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module soc_top.
+
+4.29.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.29.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \soc_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~158 debug messages>
+
+4.29.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \soc_top.
+    Consolidated identical input bits for $mux cell $memory\fetch.rom$rdmux[0][4][0]$1398:
+      Old ports: A={ 1'0 $memory\fetch.rom$rdmux[0][4][0]$a$1399 [9:8] 1'0 $memory\fetch.rom$rdmux[0][4][0]$a$1399 [9] }, B={ $memory\fetch.rom$rdmux[0][4][0]$a$1399 [9:8] $memory\fetch.rom$rdmux[0][4][0]$a$1399 [8] 1'1 $memory\fetch.rom$rdmux[0][4][0]$a$1399 [9] }, Y={ $memory\fetch.rom$rdmux[0][3][0]$a$1375 [10:8] $memory\fetch.rom$rdmux[0][3][0]$a$1375 [1:0] }
+      New ports: A={ 1'0 $memory\fetch.rom$rdmux[0][4][0]$a$1399 [9] 1'0 }, B={ $memory\fetch.rom$rdmux[0][4][0]$a$1399 [9:8] 1'1 }, Y={ $memory\fetch.rom$rdmux[0][3][0]$a$1375 [10:9] $memory\fetch.rom$rdmux[0][3][0]$a$1375 [1] }
+      New connections: { $memory\fetch.rom$rdmux[0][3][0]$a$1375 [8] $memory\fetch.rom$rdmux[0][3][0]$a$1375 [0] } = { $memory\fetch.rom$rdmux[0][4][0]$a$1399 [8] $memory\fetch.rom$rdmux[0][4][0]$a$1399 [9] }
+    Consolidated identical input bits for $mux cell $memory\fetch.rom$rdmux[0][4][2]$1404:
+      Old ports: A={ $memory\fetch.rom$rdmux[0][4][2]$a$1405 [9] $memory\fetch.rom$rdmux[0][4][2]$a$1405 [14] 1'0 $memory\fetch.rom$rdmux[0][4][2]$a$1405 [14] $memory\fetch.rom$rdmux[0][4][2]$a$1405 [9] }, B={ $memory\fetch.rom$rdmux[0][4][2]$a$1405 [9] $memory\fetch.rom$rdmux[0][4][2]$a$1405 [14] $memory\fetch.rom$rdmux[0][4][2]$a$1405 [14] $memory\fetch.rom$rdmux[0][4][2]$a$1405 [9] 1'0 }, Y={ $memory\fetch.rom$rdmux[0][3][1]$a$1378 [9] $memory\fetch.rom$rdmux[0][3][1]$a$1378 [14] $memory\fetch.rom$rdmux[0][3][1]$a$1378 [2:0] }
+      New ports: A={ 1'0 $memory\fetch.rom$rdmux[0][4][2]$a$1405 [14] $memory\fetch.rom$rdmux[0][4][2]$a$1405 [9] }, B={ $memory\fetch.rom$rdmux[0][4][2]$a$1405 [14] $memory\fetch.rom$rdmux[0][4][2]$a$1405 [9] 1'0 }, Y=$memory\fetch.rom$rdmux[0][3][1]$a$1378 [2:0]
+      New connections: { $memory\fetch.rom$rdmux[0][3][1]$a$1378 [9] $memory\fetch.rom$rdmux[0][3][1]$a$1378 [14] } = { $memory\fetch.rom$rdmux[0][4][2]$a$1405 [9] $memory\fetch.rom$rdmux[0][4][2]$a$1405 [14] }
+    Consolidated identical input bits for $mux cell $memory\fetch.rom$rdmux[0][4][3]$1407:
+      Old ports: A={ $memory\fetch.rom$rdmux[0][4][2]$a$1405 [9] $memory\fetch.rom$rdmux[0][4][2]$a$1405 [14] 1'0 $memory\fetch.rom$rdmux[0][4][2]$a$1405 [14] 1'1 $memory\fetch.rom$rdmux[0][4][2]$a$1405 [9] }, B={ $memory\fetch.rom$rdmux[0][4][2]$a$1405 [9] $memory\fetch.rom$rdmux[0][4][2]$a$1405 [14] $memory\fetch.rom$rdmux[0][4][2]$a$1405 [14] $memory\fetch.rom$rdmux[0][4][2]$a$1405 [9] 2'00 }, Y={ $memory\fetch.rom$rdmux[0][3][1]$b$1379 [9] $memory\fetch.rom$rdmux[0][3][1]$b$1379 [14] $memory\fetch.rom$rdmux[0][3][1]$b$1379 [3:0] }
+      New ports: A={ 1'0 $memory\fetch.rom$rdmux[0][4][2]$a$1405 [14] 1'1 $memory\fetch.rom$rdmux[0][4][2]$a$1405 [9] }, B={ $memory\fetch.rom$rdmux[0][4][2]$a$1405 [14] $memory\fetch.rom$rdmux[0][4][2]$a$1405 [9] 2'00 }, Y=$memory\fetch.rom$rdmux[0][3][1]$b$1379 [3:0]
+      New connections: { $memory\fetch.rom$rdmux[0][3][1]$b$1379 [9] $memory\fetch.rom$rdmux[0][3][1]$b$1379 [14] } = { $memory\fetch.rom$rdmux[0][4][2]$a$1405 [9] $memory\fetch.rom$rdmux[0][4][2]$a$1405 [14] }
+    Consolidated identical input bits for $mux cell $memory\fetch.rom$rdmux[0][4][4]$1410:
+      Old ports: A={ 2'10 $memory\fetch.rom$rdmux[0][4][0]$a$1399 [8] $memory\fetch.rom$rdmux[0][4][0]$a$1399 [9] }, B={ $memory\fetch.rom$rdmux[0][4][0]$a$1399 [9:8] $memory\fetch.rom$rdmux[0][4][0]$a$1399 [8] $memory\fetch.rom$rdmux[0][4][0]$a$1399 [9] }, Y={ $memory\fetch.rom$rdmux[0][3][2]$a$1381 [14:13] $memory\fetch.rom$rdmux[0][3][2]$a$1381 [10] $memory\fetch.rom$rdmux[0][3][2]$a$1381 [12] }
+      New ports: A=2'10, B=$memory\fetch.rom$rdmux[0][4][0]$a$1399 [9:8], Y=$memory\fetch.rom$rdmux[0][3][2]$a$1381 [14:13]
+      New connections: { $memory\fetch.rom$rdmux[0][3][2]$a$1381 [10] $memory\fetch.rom$rdmux[0][3][2]$a$1381 [12] } = { $memory\fetch.rom$rdmux[0][4][0]$a$1399 [8] $memory\fetch.rom$rdmux[0][4][0]$a$1399 [9] }
+    Consolidated identical input bits for $mux cell $memory\fetch.rom$rdmux[0][4][5]$1413:
+      Old ports: A={ $memory\fetch.rom$rdmux[0][4][0]$a$1399 [9:8] $memory\fetch.rom$rdmux[0][4][0]$a$1399 [8] $memory\fetch.rom$rdmux[0][4][0]$a$1399 [9] }, B={ 2'10 $memory\fetch.rom$rdmux[0][4][0]$a$1399 [8] $memory\fetch.rom$rdmux[0][4][0]$a$1399 [9] }, Y={ $memory\fetch.rom$rdmux[0][3][2]$b$1382 [12:11] $memory\fetch.rom$rdmux[0][3][2]$b$1382 [13] $memory\fetch.rom$rdmux[0][3][2]$b$1382 [14] }
+      New ports: A=$memory\fetch.rom$rdmux[0][4][0]$a$1399 [9:8], B=2'10, Y=$memory\fetch.rom$rdmux[0][3][2]$b$1382 [12:11]
+      New connections: { $memory\fetch.rom$rdmux[0][3][2]$b$1382 [13] $memory\fetch.rom$rdmux[0][3][2]$b$1382 [14] } = { $memory\fetch.rom$rdmux[0][4][0]$a$1399 [8] $memory\fetch.rom$rdmux[0][4][0]$a$1399 [9] }
+  Optimizing cells in module \soc_top.
+    Consolidated identical input bits for $mux cell $memory\fetch.rom$rdmux[0][3][1]$1377:
+      Old ports: A={ $memory\fetch.rom$rdmux[0][3][1]$a$1378 [9] $memory\fetch.rom$rdmux[0][3][1]$a$1378 [14] 1'0 $memory\fetch.rom$rdmux[0][3][1]$a$1378 [2:0] }, B={ $memory\fetch.rom$rdmux[0][3][1]$b$1379 [9] $memory\fetch.rom$rdmux[0][3][1]$b$1379 [14] $memory\fetch.rom$rdmux[0][3][1]$b$1379 [3:0] }, Y={ $memory\fetch.rom$rdmux[0][2][0]$b$1364 [9] $memory\fetch.rom$rdmux[0][2][0]$b$1364 [14] $memory\fetch.rom$rdmux[0][2][0]$b$1364 [3:0] }
+      New ports: A={ 1'0 $memory\fetch.rom$rdmux[0][3][1]$a$1378 [2:0] }, B=$memory\fetch.rom$rdmux[0][3][1]$b$1379 [3:0], Y=$memory\fetch.rom$rdmux[0][2][0]$b$1364 [3:0]
+      New connections: { $memory\fetch.rom$rdmux[0][2][0]$b$1364 [9] $memory\fetch.rom$rdmux[0][2][0]$b$1364 [14] } = { $memory\fetch.rom$rdmux[0][4][2]$a$1405 [9] $memory\fetch.rom$rdmux[0][4][2]$a$1405 [14] }
+    Consolidated identical input bits for $mux cell $memory\fetch.rom$rdmux[0][3][2]$1380:
+      Old ports: A={ $memory\fetch.rom$rdmux[0][3][2]$a$1381 [14:12] 1'0 $memory\fetch.rom$rdmux[0][3][2]$a$1381 [10] $memory\fetch.rom$rdmux[0][3][2]$a$1381 [12] }, B={ $memory\fetch.rom$rdmux[0][3][2]$b$1382 [14:11] $memory\fetch.rom$rdmux[0][3][2]$b$1382 [13] $memory\fetch.rom$rdmux[0][3][2]$b$1382 [14] }, Y={ $memory\fetch.rom$rdmux[0][2][1]$a$1366 [14:10] $memory\fetch.rom$rdmux[0][2][1]$a$1366 [4] }
+      New ports: A={ $memory\fetch.rom$rdmux[0][3][2]$a$1381 [14:13] $memory\fetch.rom$rdmux[0][4][0]$a$1399 [9] 1'0 }, B={ $memory\fetch.rom$rdmux[0][4][0]$a$1399 [9:8] $memory\fetch.rom$rdmux[0][3][2]$b$1382 [12:11] }, Y=$memory\fetch.rom$rdmux[0][2][1]$a$1366 [14:11]
+      New connections: { $memory\fetch.rom$rdmux[0][2][1]$a$1366 [10] $memory\fetch.rom$rdmux[0][2][1]$a$1366 [4] } = { $memory\fetch.rom$rdmux[0][4][0]$a$1399 [8] $memory\fetch.rom$rdmux[0][4][0]$a$1399 [9] }
+  Optimizing cells in module \soc_top.
+Performed a total of 7 changes.
+
+4.29.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\soc_top'.
+Removed a total of 0 cells.
+
+4.29.13. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $memory\ram[9]$1593 ($dff) from module soc_top (D = \core.a, Q = \ram[9]).
+Adding EN signal on $memory\ram[99]$1773 ($dff) from module soc_top (D = \core.a, Q = \ram[99]).
+Adding EN signal on $memory\ram[98]$1771 ($dff) from module soc_top (D = \core.a, Q = \ram[98]).
+Adding EN signal on $memory\ram[97]$1769 ($dff) from module soc_top (D = \core.a, Q = \ram[97]).
+Adding EN signal on $memory\ram[96]$1767 ($dff) from module soc_top (D = \core.a, Q = \ram[96]).
+Adding EN signal on $memory\ram[95]$1765 ($dff) from module soc_top (D = \core.a, Q = \ram[95]).
+Adding EN signal on $memory\ram[94]$1763 ($dff) from module soc_top (D = \core.a, Q = \ram[94]).
+Adding EN signal on $memory\ram[93]$1761 ($dff) from module soc_top (D = \core.a, Q = \ram[93]).
+Adding EN signal on $memory\ram[92]$1759 ($dff) from module soc_top (D = \core.a, Q = \ram[92]).
+Adding EN signal on $memory\ram[91]$1757 ($dff) from module soc_top (D = \core.a, Q = \ram[91]).
+Adding EN signal on $memory\ram[90]$1755 ($dff) from module soc_top (D = \core.a, Q = \ram[90]).
+Adding EN signal on $memory\ram[8]$1591 ($dff) from module soc_top (D = \core.a, Q = \ram[8]).
+Adding EN signal on $memory\ram[89]$1753 ($dff) from module soc_top (D = \core.a, Q = \ram[89]).
+Adding EN signal on $memory\ram[88]$1751 ($dff) from module soc_top (D = \core.a, Q = \ram[88]).
+Adding EN signal on $memory\ram[87]$1749 ($dff) from module soc_top (D = \core.a, Q = \ram[87]).
+Adding EN signal on $memory\ram[86]$1747 ($dff) from module soc_top (D = \core.a, Q = \ram[86]).
+Adding EN signal on $memory\ram[85]$1745 ($dff) from module soc_top (D = \core.a, Q = \ram[85]).
+Adding EN signal on $memory\ram[84]$1743 ($dff) from module soc_top (D = \core.a, Q = \ram[84]).
+Adding EN signal on $memory\ram[83]$1741 ($dff) from module soc_top (D = \core.a, Q = \ram[83]).
+Adding EN signal on $memory\ram[82]$1739 ($dff) from module soc_top (D = \core.a, Q = \ram[82]).
+Adding EN signal on $memory\ram[81]$1737 ($dff) from module soc_top (D = \core.a, Q = \ram[81]).
+Adding EN signal on $memory\ram[80]$1735 ($dff) from module soc_top (D = \core.a, Q = \ram[80]).
+Adding EN signal on $memory\ram[7]$1589 ($dff) from module soc_top (D = \core.a, Q = \ram[7]).
+Adding EN signal on $memory\ram[79]$1733 ($dff) from module soc_top (D = \core.a, Q = \ram[79]).
+Adding EN signal on $memory\ram[78]$1731 ($dff) from module soc_top (D = \core.a, Q = \ram[78]).
+Adding EN signal on $memory\ram[77]$1729 ($dff) from module soc_top (D = \core.a, Q = \ram[77]).
+Adding EN signal on $memory\ram[76]$1727 ($dff) from module soc_top (D = \core.a, Q = \ram[76]).
+Adding EN signal on $memory\ram[75]$1725 ($dff) from module soc_top (D = \core.a, Q = \ram[75]).
+Adding EN signal on $memory\ram[74]$1723 ($dff) from module soc_top (D = \core.a, Q = \ram[74]).
+Adding EN signal on $memory\ram[73]$1721 ($dff) from module soc_top (D = \core.a, Q = \ram[73]).
+Adding EN signal on $memory\ram[72]$1719 ($dff) from module soc_top (D = \core.a, Q = \ram[72]).
+Adding EN signal on $memory\ram[71]$1717 ($dff) from module soc_top (D = \core.a, Q = \ram[71]).
+Adding EN signal on $memory\ram[70]$1715 ($dff) from module soc_top (D = \core.a, Q = \ram[70]).
+Adding EN signal on $memory\ram[6]$1587 ($dff) from module soc_top (D = \core.a, Q = \ram[6]).
+Adding EN signal on $memory\ram[69]$1713 ($dff) from module soc_top (D = \core.a, Q = \ram[69]).
+Adding EN signal on $memory\ram[68]$1711 ($dff) from module soc_top (D = \core.a, Q = \ram[68]).
+Adding EN signal on $memory\ram[67]$1709 ($dff) from module soc_top (D = \core.a, Q = \ram[67]).
+Adding EN signal on $memory\ram[66]$1707 ($dff) from module soc_top (D = \core.a, Q = \ram[66]).
+Adding EN signal on $memory\ram[65]$1705 ($dff) from module soc_top (D = \core.a, Q = \ram[65]).
+Adding EN signal on $memory\ram[64]$1703 ($dff) from module soc_top (D = \core.a, Q = \ram[64]).
+Adding EN signal on $memory\ram[63]$1701 ($dff) from module soc_top (D = \core.a, Q = \ram[63]).
+Adding EN signal on $memory\ram[62]$1699 ($dff) from module soc_top (D = \core.a, Q = \ram[62]).
+Adding EN signal on $memory\ram[61]$1697 ($dff) from module soc_top (D = \core.a, Q = \ram[61]).
+Adding EN signal on $memory\ram[60]$1695 ($dff) from module soc_top (D = \core.a, Q = \ram[60]).
+Adding EN signal on $memory\ram[5]$1585 ($dff) from module soc_top (D = \core.a, Q = \ram[5]).
+Adding EN signal on $memory\ram[59]$1693 ($dff) from module soc_top (D = \core.a, Q = \ram[59]).
+Adding EN signal on $memory\ram[58]$1691 ($dff) from module soc_top (D = \core.a, Q = \ram[58]).
+Adding EN signal on $memory\ram[57]$1689 ($dff) from module soc_top (D = \core.a, Q = \ram[57]).
+Adding EN signal on $memory\ram[56]$1687 ($dff) from module soc_top (D = \core.a, Q = \ram[56]).
+Adding EN signal on $memory\ram[55]$1685 ($dff) from module soc_top (D = \core.a, Q = \ram[55]).
+Adding EN signal on $memory\ram[54]$1683 ($dff) from module soc_top (D = \core.a, Q = \ram[54]).
+Adding EN signal on $memory\ram[53]$1681 ($dff) from module soc_top (D = \core.a, Q = \ram[53]).
+Adding EN signal on $memory\ram[52]$1679 ($dff) from module soc_top (D = \core.a, Q = \ram[52]).
+Adding EN signal on $memory\ram[51]$1677 ($dff) from module soc_top (D = \core.a, Q = \ram[51]).
+Adding EN signal on $memory\ram[50]$1675 ($dff) from module soc_top (D = \core.a, Q = \ram[50]).
+Adding EN signal on $memory\ram[4]$1583 ($dff) from module soc_top (D = \core.a, Q = \ram[4]).
+Adding EN signal on $memory\ram[49]$1673 ($dff) from module soc_top (D = \core.a, Q = \ram[49]).
+Adding EN signal on $memory\ram[48]$1671 ($dff) from module soc_top (D = \core.a, Q = \ram[48]).
+Adding EN signal on $memory\ram[47]$1669 ($dff) from module soc_top (D = \core.a, Q = \ram[47]).
+Adding EN signal on $memory\ram[46]$1667 ($dff) from module soc_top (D = \core.a, Q = \ram[46]).
+Adding EN signal on $memory\ram[45]$1665 ($dff) from module soc_top (D = \core.a, Q = \ram[45]).
+Adding EN signal on $memory\ram[44]$1663 ($dff) from module soc_top (D = \core.a, Q = \ram[44]).
+Adding EN signal on $memory\ram[43]$1661 ($dff) from module soc_top (D = \core.a, Q = \ram[43]).
+Adding EN signal on $memory\ram[42]$1659 ($dff) from module soc_top (D = \core.a, Q = \ram[42]).
+Adding EN signal on $memory\ram[41]$1657 ($dff) from module soc_top (D = \core.a, Q = \ram[41]).
+Adding EN signal on $memory\ram[40]$1655 ($dff) from module soc_top (D = \core.a, Q = \ram[40]).
+Adding EN signal on $memory\ram[3]$1581 ($dff) from module soc_top (D = \core.a, Q = \ram[3]).
+Adding EN signal on $memory\ram[39]$1653 ($dff) from module soc_top (D = \core.a, Q = \ram[39]).
+Adding EN signal on $memory\ram[38]$1651 ($dff) from module soc_top (D = \core.a, Q = \ram[38]).
+Adding EN signal on $memory\ram[37]$1649 ($dff) from module soc_top (D = \core.a, Q = \ram[37]).
+Adding EN signal on $memory\ram[36]$1647 ($dff) from module soc_top (D = \core.a, Q = \ram[36]).
+Adding EN signal on $memory\ram[35]$1645 ($dff) from module soc_top (D = \core.a, Q = \ram[35]).
+Adding EN signal on $memory\ram[34]$1643 ($dff) from module soc_top (D = \core.a, Q = \ram[34]).
+Adding EN signal on $memory\ram[33]$1641 ($dff) from module soc_top (D = \core.a, Q = \ram[33]).
+Adding EN signal on $memory\ram[32]$1639 ($dff) from module soc_top (D = \core.a, Q = \ram[32]).
+Adding EN signal on $memory\ram[31]$1637 ($dff) from module soc_top (D = \core.a, Q = \ram[31]).
+Adding EN signal on $memory\ram[30]$1635 ($dff) from module soc_top (D = \core.a, Q = \ram[30]).
+Adding EN signal on $memory\ram[2]$1579 ($dff) from module soc_top (D = \core.a, Q = \ram[2]).
+Adding EN signal on $memory\ram[29]$1633 ($dff) from module soc_top (D = \core.a, Q = \ram[29]).
+Adding EN signal on $memory\ram[28]$1631 ($dff) from module soc_top (D = \core.a, Q = \ram[28]).
+Adding EN signal on $memory\ram[27]$1629 ($dff) from module soc_top (D = \core.a, Q = \ram[27]).
+Adding EN signal on $memory\ram[26]$1627 ($dff) from module soc_top (D = \core.a, Q = \ram[26]).
+Adding EN signal on $memory\ram[25]$1625 ($dff) from module soc_top (D = \core.a, Q = \ram[25]).
+Adding EN signal on $memory\ram[24]$1623 ($dff) from module soc_top (D = \core.a, Q = \ram[24]).
+Adding EN signal on $memory\ram[23]$1621 ($dff) from module soc_top (D = \core.a, Q = \ram[23]).
+Adding EN signal on $memory\ram[22]$1619 ($dff) from module soc_top (D = \core.a, Q = \ram[22]).
+Adding EN signal on $memory\ram[21]$1617 ($dff) from module soc_top (D = \core.a, Q = \ram[21]).
+Adding EN signal on $memory\ram[20]$1615 ($dff) from module soc_top (D = \core.a, Q = \ram[20]).
+Adding EN signal on $memory\ram[1]$1577 ($dff) from module soc_top (D = \core.a, Q = \ram[1]).
+Adding EN signal on $memory\ram[19]$1613 ($dff) from module soc_top (D = \core.a, Q = \ram[19]).
+Adding EN signal on $memory\ram[18]$1611 ($dff) from module soc_top (D = \core.a, Q = \ram[18]).
+Adding EN signal on $memory\ram[17]$1609 ($dff) from module soc_top (D = \core.a, Q = \ram[17]).
+Adding EN signal on $memory\ram[16]$1607 ($dff) from module soc_top (D = \core.a, Q = \ram[16]).
+Adding EN signal on $memory\ram[15]$1605 ($dff) from module soc_top (D = \core.a, Q = \ram[15]).
+Adding EN signal on $memory\ram[14]$1603 ($dff) from module soc_top (D = \core.a, Q = \ram[14]).
+Adding EN signal on $memory\ram[13]$1601 ($dff) from module soc_top (D = \core.a, Q = \ram[13]).
+Adding EN signal on $memory\ram[12]$1599 ($dff) from module soc_top (D = \core.a, Q = \ram[12]).
+Adding EN signal on $memory\ram[127]$1829 ($dff) from module soc_top (D = \core.a, Q = \ram[127]).
+Adding EN signal on $memory\ram[126]$1827 ($dff) from module soc_top (D = \core.a, Q = \ram[126]).
+Adding EN signal on $memory\ram[125]$1825 ($dff) from module soc_top (D = \core.a, Q = \ram[125]).
+Adding EN signal on $memory\ram[124]$1823 ($dff) from module soc_top (D = \core.a, Q = \ram[124]).
+Adding EN signal on $memory\ram[123]$1821 ($dff) from module soc_top (D = \core.a, Q = \ram[123]).
+Adding EN signal on $memory\ram[122]$1819 ($dff) from module soc_top (D = \core.a, Q = \ram[122]).
+Adding EN signal on $memory\ram[121]$1817 ($dff) from module soc_top (D = \core.a, Q = \ram[121]).
+Adding EN signal on $memory\ram[120]$1815 ($dff) from module soc_top (D = \core.a, Q = \ram[120]).
+Adding EN signal on $memory\ram[11]$1597 ($dff) from module soc_top (D = \core.a, Q = \ram[11]).
+Adding EN signal on $memory\ram[119]$1813 ($dff) from module soc_top (D = \core.a, Q = \ram[119]).
+Adding EN signal on $memory\ram[118]$1811 ($dff) from module soc_top (D = \core.a, Q = \ram[118]).
+Adding EN signal on $memory\ram[117]$1809 ($dff) from module soc_top (D = \core.a, Q = \ram[117]).
+Adding EN signal on $memory\ram[116]$1807 ($dff) from module soc_top (D = \core.a, Q = \ram[116]).
+Adding EN signal on $memory\ram[115]$1805 ($dff) from module soc_top (D = \core.a, Q = \ram[115]).
+Adding EN signal on $memory\ram[114]$1803 ($dff) from module soc_top (D = \core.a, Q = \ram[114]).
+Adding EN signal on $memory\ram[113]$1801 ($dff) from module soc_top (D = \core.a, Q = \ram[113]).
+Adding EN signal on $memory\ram[112]$1799 ($dff) from module soc_top (D = \core.a, Q = \ram[112]).
+Adding EN signal on $memory\ram[111]$1797 ($dff) from module soc_top (D = \core.a, Q = \ram[111]).
+Adding EN signal on $memory\ram[110]$1795 ($dff) from module soc_top (D = \core.a, Q = \ram[110]).
+Adding EN signal on $memory\ram[10]$1595 ($dff) from module soc_top (D = \core.a, Q = \ram[10]).
+Adding EN signal on $memory\ram[109]$1793 ($dff) from module soc_top (D = \core.a, Q = \ram[109]).
+Adding EN signal on $memory\ram[108]$1791 ($dff) from module soc_top (D = \core.a, Q = \ram[108]).
+Adding EN signal on $memory\ram[107]$1789 ($dff) from module soc_top (D = \core.a, Q = \ram[107]).
+Adding EN signal on $memory\ram[106]$1787 ($dff) from module soc_top (D = \core.a, Q = \ram[106]).
+Adding EN signal on $memory\ram[105]$1785 ($dff) from module soc_top (D = \core.a, Q = \ram[105]).
+Adding EN signal on $memory\ram[104]$1783 ($dff) from module soc_top (D = \core.a, Q = \ram[104]).
+Adding EN signal on $memory\ram[103]$1781 ($dff) from module soc_top (D = \core.a, Q = \ram[103]).
+Adding EN signal on $memory\ram[102]$1779 ($dff) from module soc_top (D = \core.a, Q = \ram[102]).
+Adding EN signal on $memory\ram[101]$1777 ($dff) from module soc_top (D = \core.a, Q = \ram[101]).
+Adding EN signal on $memory\ram[100]$1775 ($dff) from module soc_top (D = \core.a, Q = \ram[100]).
+Adding EN signal on $memory\ram[0]$1575 ($dff) from module soc_top (D = \core.a, Q = \ram[0]).
+Adding EN signal on $memory\fetch.tag[3]$1548 ($dff) from module soc_top (D = \core.counter.pc [5:2], Q = \fetch.tag[3]).
+Adding EN signal on $memory\fetch.tag[2]$1546 ($dff) from module soc_top (D = \core.counter.pc [5:2], Q = \fetch.tag[2]).
+Adding EN signal on $memory\fetch.tag[1]$1544 ($dff) from module soc_top (D = \core.counter.pc [5:2], Q = \fetch.tag[1]).
+Adding EN signal on $memory\fetch.tag[0]$1542 ($dff) from module soc_top (D = \core.counter.pc [5:2], Q = \fetch.tag[0]).
+Adding EN signal on $memory\fetch.line[3]$1309 ($dff) from module soc_top (D = { $flatten\fetch.$0$memwr$\line$rtl/soc_top.v:19$581_DATA[15:0]$596 [15:6] 1'0 $flatten\fetch.$0$memwr$\line$rtl/soc_top.v:19$581_DATA[15:0]$596 [4:0] }, Q = \fetch.line[3]).
+Adding EN signal on $memory\fetch.line[2]$1307 ($dff) from module soc_top (D = { $flatten\fetch.$0$memwr$\line$rtl/soc_top.v:19$581_DATA[15:0]$596 [15:6] 1'0 $flatten\fetch.$0$memwr$\line$rtl/soc_top.v:19$581_DATA[15:0]$596 [4:0] }, Q = \fetch.line[2]).
+Adding EN signal on $memory\fetch.line[1]$1305 ($dff) from module soc_top (D = { $flatten\fetch.$0$memwr$\line$rtl/soc_top.v:19$581_DATA[15:0]$596 [15:6] 1'0 $flatten\fetch.$0$memwr$\line$rtl/soc_top.v:19$581_DATA[15:0]$596 [4:0] }, Q = \fetch.line[1]).
+Adding EN signal on $memory\fetch.line[0]$1303 ($dff) from module soc_top (D = { $flatten\fetch.$0$memwr$\line$rtl/soc_top.v:19$581_DATA[15:0]$596 [15:6] 1'0 $flatten\fetch.$0$memwr$\line$rtl/soc_top.v:19$581_DATA[15:0]$596 [4:0] }, Q = \fetch.line[0]).
+Adding EN signal on $memory\core.regs.r[7]$1121 ($dff) from module soc_top (D = $memory\core.regs.r$wrmux[7][2][0]$y$1302, Q = \core.regs.r[7]).
+Adding EN signal on $memory\core.regs.r[6]$1119 ($dff) from module soc_top (D = $memory\core.regs.r$wrmux[6][2][0]$y$1288, Q = \core.regs.r[6]).
+Adding EN signal on $memory\core.regs.r[5]$1117 ($dff) from module soc_top (D = $memory\core.regs.r$wrmux[5][2][0]$y$1272, Q = \core.regs.r[5]).
+Adding EN signal on $memory\core.regs.r[4]$1115 ($dff) from module soc_top (D = $memory\core.regs.r$wrmux[4][2][0]$y$1258, Q = \core.regs.r[4]).
+Adding EN signal on $memory\core.regs.r[3]$1113 ($dff) from module soc_top (D = $memory\core.regs.r$wrmux[3][2][0]$y$1238, Q = \core.regs.r[3]).
+Adding EN signal on $memory\core.regs.r[2]$1111 ($dff) from module soc_top (D = $memory\core.regs.r$wrmux[2][2][0]$y$1224, Q = \core.regs.r[2]).
+Adding EN signal on $memory\core.regs.r[1]$1109 ($dff) from module soc_top (D = $memory\core.regs.r$wrmux[1][2][0]$y$1206, Q = \core.regs.r[1]).
+Adding EN signal on $memory\core.regs.r[0]$1107 ($dff) from module soc_top (D = $memory\core.regs.r$wrmux[0][2][0]$y$1190, Q = \core.regs.r[0]).
+Adding SRST signal on $auto$ff.cc:266:slice$3080 ($sdff) from module soc_top (D = { $memory\fetch.rom$rdmux[0][1][0]$b$1358 [13] $memory\fetch.rom$rdmux[0][1][0]$b$1358 [10] }, Q = { $flatten\fetch.$0$memwr$\line$rtl/soc_top.v:19$581_DATA[15:0]$596 [14] $flatten\fetch.$0$memwr$\line$rtl/soc_top.v:19$581_DATA[15:0]$596 [8] }, rval = 2'00).
+Adding SRST signal on $auto$ff.cc:266:slice$3080 ($sdff) from module soc_top (D = { $memory\fetch.rom$rdmux[0][1][0]$a$1357 [8] $memory\fetch.rom$rdmux[0][1][0]$a$1357 [1] }, Q = { $flatten\fetch.$0$memwr$\line$rtl/soc_top.v:19$581_DATA[15:0]$596 [9] $flatten\fetch.$0$memwr$\line$rtl/soc_top.v:19$581_DATA[15:0]$596 [1] }, rval = 2'00).
+Setting constant 0-bit at position 5 on $auto$ff.cc:266:slice$3217 ($dffe) from module soc_top.
+Setting constant 0-bit at position 5 on $auto$ff.cc:266:slice$3216 ($dffe) from module soc_top.
+Setting constant 0-bit at position 5 on $auto$ff.cc:266:slice$3215 ($dffe) from module soc_top.
+Setting constant 0-bit at position 5 on $auto$ff.cc:266:slice$3214 ($dffe) from module soc_top.
+
+4.29.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \soc_top..
+Removed 136 unused cells and 138 unused wires.
+<suppressed ~137 debug messages>
+
+4.29.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module soc_top.
+<suppressed ~8 debug messages>
+
+4.29.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.29.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \soc_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~24 debug messages>
+
+4.29.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \soc_top.
+    Consolidated identical input bits for $mux cell $memory\core.regs.r$wrmux[0][0][0]$1169:
+      Old ports: A=8'x, B=8'00000000, Y=$memory\core.regs.r$wrmux[0][0][0]$y$1170
+      New ports: A=1'x, B=1'0, Y=$memory\core.regs.r$wrmux[0][0][0]$y$1170 [0]
+      New connections: $memory\core.regs.r$wrmux[0][0][0]$y$1170 [7:1] = { $memory\core.regs.r$wrmux[0][0][0]$y$1170 [0] $memory\core.regs.r$wrmux[0][0][0]$y$1170 [0] $memory\core.regs.r$wrmux[0][0][0]$y$1170 [0] $memory\core.regs.r$wrmux[0][0][0]$y$1170 [0] $memory\core.regs.r$wrmux[0][0][0]$y$1170 [0] $memory\core.regs.r$wrmux[0][0][0]$y$1170 [0] $memory\core.regs.r$wrmux[0][0][0]$y$1170 [0] }
+    Consolidated identical input bits for $mux cell $memory\core.regs.r$wrmux[1][0][0]$1193:
+      Old ports: A=8'x, B=8'00000000, Y=$memory\core.regs.r$wrmux[1][0][0]$y$1194
+      New ports: A=1'x, B=1'0, Y=$memory\core.regs.r$wrmux[1][0][0]$y$1194 [0]
+      New connections: $memory\core.regs.r$wrmux[1][0][0]$y$1194 [7:1] = { $memory\core.regs.r$wrmux[1][0][0]$y$1194 [0] $memory\core.regs.r$wrmux[1][0][0]$y$1194 [0] $memory\core.regs.r$wrmux[1][0][0]$y$1194 [0] $memory\core.regs.r$wrmux[1][0][0]$y$1194 [0] $memory\core.regs.r$wrmux[1][0][0]$y$1194 [0] $memory\core.regs.r$wrmux[1][0][0]$y$1194 [0] $memory\core.regs.r$wrmux[1][0][0]$y$1194 [0] }
+    Consolidated identical input bits for $mux cell $memory\core.regs.r$wrmux[2][0][0]$1209:
+      Old ports: A=8'x, B=8'00000000, Y=$memory\core.regs.r$wrmux[2][0][0]$y$1210
+      New ports: A=1'x, B=1'0, Y=$memory\core.regs.r$wrmux[2][0][0]$y$1210 [0]
+      New connections: $memory\core.regs.r$wrmux[2][0][0]$y$1210 [7:1] = { $memory\core.regs.r$wrmux[2][0][0]$y$1210 [0] $memory\core.regs.r$wrmux[2][0][0]$y$1210 [0] $memory\core.regs.r$wrmux[2][0][0]$y$1210 [0] $memory\core.regs.r$wrmux[2][0][0]$y$1210 [0] $memory\core.regs.r$wrmux[2][0][0]$y$1210 [0] $memory\core.regs.r$wrmux[2][0][0]$y$1210 [0] $memory\core.regs.r$wrmux[2][0][0]$y$1210 [0] }
+    Consolidated identical input bits for $mux cell $memory\core.regs.r$wrmux[3][0][0]$1227:
+      Old ports: A=8'x, B=8'00000000, Y=$memory\core.regs.r$wrmux[3][0][0]$y$1228
+      New ports: A=1'x, B=1'0, Y=$memory\core.regs.r$wrmux[3][0][0]$y$1228 [0]
+      New connections: $memory\core.regs.r$wrmux[3][0][0]$y$1228 [7:1] = { $memory\core.regs.r$wrmux[3][0][0]$y$1228 [0] $memory\core.regs.r$wrmux[3][0][0]$y$1228 [0] $memory\core.regs.r$wrmux[3][0][0]$y$1228 [0] $memory\core.regs.r$wrmux[3][0][0]$y$1228 [0] $memory\core.regs.r$wrmux[3][0][0]$y$1228 [0] $memory\core.regs.r$wrmux[3][0][0]$y$1228 [0] $memory\core.regs.r$wrmux[3][0][0]$y$1228 [0] }
+    Consolidated identical input bits for $mux cell $memory\core.regs.r$wrmux[4][0][0]$1241:
+      Old ports: A=8'x, B=8'00000000, Y=$memory\core.regs.r$wrmux[4][0][0]$y$1242
+      New ports: A=1'x, B=1'0, Y=$memory\core.regs.r$wrmux[4][0][0]$y$1242 [0]
+      New connections: $memory\core.regs.r$wrmux[4][0][0]$y$1242 [7:1] = { $memory\core.regs.r$wrmux[4][0][0]$y$1242 [0] $memory\core.regs.r$wrmux[4][0][0]$y$1242 [0] $memory\core.regs.r$wrmux[4][0][0]$y$1242 [0] $memory\core.regs.r$wrmux[4][0][0]$y$1242 [0] $memory\core.regs.r$wrmux[4][0][0]$y$1242 [0] $memory\core.regs.r$wrmux[4][0][0]$y$1242 [0] $memory\core.regs.r$wrmux[4][0][0]$y$1242 [0] }
+    Consolidated identical input bits for $mux cell $memory\core.regs.r$wrmux[5][1][0]$1265:
+      Old ports: A=8'x, B=8'00000000, Y=$memory\core.regs.r$wrmux[5][1][0]$y$1266
+      New ports: A=1'x, B=1'0, Y=$memory\core.regs.r$wrmux[5][1][0]$y$1266 [0]
+      New connections: $memory\core.regs.r$wrmux[5][1][0]$y$1266 [7:1] = { $memory\core.regs.r$wrmux[5][1][0]$y$1266 [0] $memory\core.regs.r$wrmux[5][1][0]$y$1266 [0] $memory\core.regs.r$wrmux[5][1][0]$y$1266 [0] $memory\core.regs.r$wrmux[5][1][0]$y$1266 [0] $memory\core.regs.r$wrmux[5][1][0]$y$1266 [0] $memory\core.regs.r$wrmux[5][1][0]$y$1266 [0] $memory\core.regs.r$wrmux[5][1][0]$y$1266 [0] }
+    Consolidated identical input bits for $mux cell $memory\core.regs.r$wrmux[6][1][0]$1279:
+      Old ports: A=8'x, B=8'00000000, Y=$memory\core.regs.r$wrmux[6][1][0]$y$1280
+      New ports: A=1'x, B=1'0, Y=$memory\core.regs.r$wrmux[6][1][0]$y$1280 [0]
+      New connections: $memory\core.regs.r$wrmux[6][1][0]$y$1280 [7:1] = { $memory\core.regs.r$wrmux[6][1][0]$y$1280 [0] $memory\core.regs.r$wrmux[6][1][0]$y$1280 [0] $memory\core.regs.r$wrmux[6][1][0]$y$1280 [0] $memory\core.regs.r$wrmux[6][1][0]$y$1280 [0] $memory\core.regs.r$wrmux[6][1][0]$y$1280 [0] $memory\core.regs.r$wrmux[6][1][0]$y$1280 [0] $memory\core.regs.r$wrmux[6][1][0]$y$1280 [0] }
+    Consolidated identical input bits for $mux cell $memory\core.regs.r$wrmux[7][1][0]$1295:
+      Old ports: A=8'x, B=8'00000000, Y=$memory\core.regs.r$wrmux[7][1][0]$y$1296
+      New ports: A=1'x, B=1'0, Y=$memory\core.regs.r$wrmux[7][1][0]$y$1296 [0]
+      New connections: $memory\core.regs.r$wrmux[7][1][0]$y$1296 [7:1] = { $memory\core.regs.r$wrmux[7][1][0]$y$1296 [0] $memory\core.regs.r$wrmux[7][1][0]$y$1296 [0] $memory\core.regs.r$wrmux[7][1][0]$y$1296 [0] $memory\core.regs.r$wrmux[7][1][0]$y$1296 [0] $memory\core.regs.r$wrmux[7][1][0]$y$1296 [0] $memory\core.regs.r$wrmux[7][1][0]$y$1296 [0] $memory\core.regs.r$wrmux[7][1][0]$y$1296 [0] }
+    Consolidated identical input bits for $mux cell $memory\fetch.line$rdmux[0][1][0]$1315:
+      Old ports: A={ \fetch.line[0] [15:6] 1'0 \fetch.line[0] [4:0] }, B={ \fetch.line[1] [15:6] 1'0 \fetch.line[1] [4:0] }, Y=$memory\fetch.line$rdmux[0][0][0]$a$1313
+      New ports: A={ \fetch.line[0] [15:6] \fetch.line[0] [4:0] }, B={ \fetch.line[1] [15:6] \fetch.line[1] [4:0] }, Y={ $memory\fetch.line$rdmux[0][0][0]$a$1313 [15:6] $memory\fetch.line$rdmux[0][0][0]$a$1313 [4:0] }
+      New connections: $memory\fetch.line$rdmux[0][0][0]$a$1313 [5] = 1'0
+    Consolidated identical input bits for $mux cell $memory\fetch.line$rdmux[0][1][1]$1318:
+      Old ports: A={ \fetch.line[2] [15:6] 1'0 \fetch.line[2] [4:0] }, B={ \fetch.line[3] [15:6] 1'0 \fetch.line[3] [4:0] }, Y=$memory\fetch.line$rdmux[0][0][0]$b$1314
+      New ports: A={ \fetch.line[2] [15:6] \fetch.line[2] [4:0] }, B={ \fetch.line[3] [15:6] \fetch.line[3] [4:0] }, Y={ $memory\fetch.line$rdmux[0][0][0]$b$1314 [15:6] $memory\fetch.line$rdmux[0][0][0]$b$1314 [4:0] }
+      New connections: $memory\fetch.line$rdmux[0][0][0]$b$1314 [5] = 1'0
+  Optimizing cells in module \soc_top.
+    Consolidated identical input bits for $mux cell $memory\fetch.line$rdmux[0][0][0]$1312:
+      Old ports: A=$memory\fetch.line$rdmux[0][0][0]$a$1313, B=$memory\fetch.line$rdmux[0][0][0]$b$1314, Y=$\fetch.line$rdreg[0]$d
+      New ports: A={ $memory\fetch.line$rdmux[0][0][0]$a$1313 [15:6] $memory\fetch.line$rdmux[0][0][0]$a$1313 [4:0] }, B={ $memory\fetch.line$rdmux[0][0][0]$b$1314 [15:6] $memory\fetch.line$rdmux[0][0][0]$b$1314 [4:0] }, Y={ $\fetch.line$rdreg[0]$d [15:6] $\fetch.line$rdreg[0]$d [4:0] }
+      New connections: $\fetch.line$rdreg[0]$d [5] = 1'0
+  Optimizing cells in module \soc_top.
+Performed a total of 11 changes.
+
+4.29.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\soc_top'.
+<suppressed ~21 debug messages>
+Removed a total of 7 cells.
+
+4.29.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.29.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \soc_top..
+Removed 0 unused cells and 7 unused wires.
+<suppressed ~1 debug messages>
+
+4.29.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module soc_top.
+
+4.29.23. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.29.24. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \soc_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~25 debug messages>
+
+4.29.25. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \soc_top.
+Performed a total of 0 changes.
+
+4.29.26. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\soc_top'.
+Removed a total of 0 cells.
+
+4.29.27. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.29.28. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \soc_top..
+
+4.29.29. Executing OPT_EXPR pass (perform const folding).
+Optimizing module soc_top.
+
+4.29.30. Finished OPT passes. (There is nothing left to do.)
+
+4.30. Executing ICE40_WRAPCARRY pass (wrap carries).
+
+4.31. Executing TECHMAP pass (map to technology primitives).
+
+4.31.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+4.31.2. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/ice40/arith_map.v
+Parsing Verilog input from `/usr/bin/../share/yosys/ice40/arith_map.v' to AST representation.
+Generating RTLIL representation for module `\_80_ice40_alu'.
+Successfully finished Verilog frontend.
+
+4.31.3. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $eq.
+Using template $paramod$ee721315a7b0169d82611b9aea01747035b97792\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_and.
+Using template $paramod$a1bc51c02ce12ac21eb18988e83292af48ed7d72\_80_ice40_alu for cells of type $alu.
+Using template $paramod$38e8498ccdc425801fe5312e427e3cf0d9089c58\_80_ice40_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $lut.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod$e830d104b5de63a966ae948f6aff012e63986700\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $dff.
+Using template $paramod$e82bc780abe45b949d821aa3d0d92433ac3b9e09\_80_ice40_alu for cells of type $alu.
+Using template $paramod$32efbfac1c4dc57230cf86180788fdfd12e3b511\_80_ice40_alu for cells of type $alu.
+Using template $paramod$5b0ede14b4db92d138787fe354258a10340a14bd\_80_ice40_alu for cells of type $alu.
+Using template $paramod$constmap:b6d5011a111b4ca40e652509ef75e544f6e863e2$paramod$7f1320bf706f65f3ab57d088c03383e114ba1a8e\_90_shift_shiftx for cells of type $shift.
+Using template $paramod$constmap:1ef046be63c9541309f2f19c4ef998a798f64488$paramod$7fe1424d9d826b3a6286885bc851fafa5143be2b\_90_shift_shiftx for cells of type $shiftx.
+Using extmapper simplemap for cells of type $pos.
+Using extmapper simplemap for cells of type $ne.
+No more expansions possible.
+<suppressed ~1429 debug messages>
+
+4.32. Executing OPT pass (performing simple optimizations).
+
+4.32.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module soc_top.
+<suppressed ~331 debug messages>
+
+4.32.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\soc_top'.
+<suppressed ~339 debug messages>
+Removed a total of 113 cells.
+
+4.32.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.32.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \soc_top..
+Removed 19 unused cells and 319 unused wires.
+<suppressed ~20 debug messages>
+
+4.32.5. Finished fast OPT passes.
+
+4.33. Executing ICE40_OPT pass (performing simple optimizations).
+
+4.33.1. Running ICE40 specific optimizations.
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) soc_top.$auto$alumacc.cc:485:replace_alu$1010.slice[0].carry: CO=$auto$alumacc.cc:485:replace_alu$1010.BB [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) soc_top.$auto$alumacc.cc:485:replace_alu$1023.slice[0].carry: CO=$auto$alumacc.cc:485:replace_alu$1010.BB [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) soc_top.$auto$alumacc.cc:485:replace_alu$1042.slice[0].carry: CO=\core.counter.pc [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) soc_top.$auto$alumacc.cc:485:replace_alu$1045.slice[0].carry: CO=$auto$alumacc.cc:485:replace_alu$1042.X [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) soc_top.$auto$alumacc.cc:485:replace_alu$1045.slice[10].carry: CO=$auto$alumacc.cc:485:replace_alu$1045.C [10]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) soc_top.$auto$alumacc.cc:485:replace_alu$1045.slice[11].carry: CO=$auto$alumacc.cc:485:replace_alu$1045.C [11]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) soc_top.$auto$alumacc.cc:485:replace_alu$1045.slice[12].carry: CO=$auto$alumacc.cc:485:replace_alu$1045.C [12]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) soc_top.$auto$alumacc.cc:485:replace_alu$1045.slice[13].carry: CO=$auto$alumacc.cc:485:replace_alu$1045.C [13]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) soc_top.$auto$alumacc.cc:485:replace_alu$1045.slice[14].carry: CO=$auto$alumacc.cc:485:replace_alu$1045.C [14]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) soc_top.$auto$alumacc.cc:485:replace_alu$1045.slice[15].carry: CO=$auto$alumacc.cc:485:replace_alu$1045.C [15]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) soc_top.$auto$alumacc.cc:485:replace_alu$1045.slice[16].carry: CO=$auto$alumacc.cc:485:replace_alu$1045.C [16]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) soc_top.$auto$alumacc.cc:485:replace_alu$1045.slice[17].carry: CO=$auto$alumacc.cc:485:replace_alu$1045.C [17]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) soc_top.$auto$alumacc.cc:485:replace_alu$1045.slice[18].carry: CO=$auto$alumacc.cc:485:replace_alu$1045.C [18]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) soc_top.$auto$alumacc.cc:485:replace_alu$1045.slice[19].carry: CO=$auto$alumacc.cc:485:replace_alu$1045.C [19]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) soc_top.$auto$alumacc.cc:485:replace_alu$1045.slice[20].carry: CO=$auto$alumacc.cc:485:replace_alu$1045.C [20]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) soc_top.$auto$alumacc.cc:485:replace_alu$1045.slice[21].carry: CO=$auto$alumacc.cc:485:replace_alu$1045.C [21]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) soc_top.$auto$alumacc.cc:485:replace_alu$1045.slice[22].carry: CO=$auto$alumacc.cc:485:replace_alu$1045.C [22]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) soc_top.$auto$alumacc.cc:485:replace_alu$1045.slice[23].carry: CO=$auto$alumacc.cc:485:replace_alu$1045.C [23]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) soc_top.$auto$alumacc.cc:485:replace_alu$1045.slice[24].carry: CO=$auto$alumacc.cc:485:replace_alu$1045.C [24]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) soc_top.$auto$alumacc.cc:485:replace_alu$1045.slice[25].carry: CO=$auto$alumacc.cc:485:replace_alu$1045.C [25]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) soc_top.$auto$alumacc.cc:485:replace_alu$1045.slice[26].carry: CO=$auto$alumacc.cc:485:replace_alu$1045.C [26]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) soc_top.$auto$alumacc.cc:485:replace_alu$1045.slice[27].carry: CO=$auto$alumacc.cc:485:replace_alu$1045.C [27]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) soc_top.$auto$alumacc.cc:485:replace_alu$1045.slice[28].carry: CO=$auto$alumacc.cc:485:replace_alu$1045.C [28]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) soc_top.$auto$alumacc.cc:485:replace_alu$1045.slice[29].carry: CO=$auto$alumacc.cc:485:replace_alu$1045.C [29]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) soc_top.$auto$alumacc.cc:485:replace_alu$1045.slice[2].carry: CO=$auto$alumacc.cc:485:replace_alu$1045.C [2]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) soc_top.$auto$alumacc.cc:485:replace_alu$1045.slice[30].carry: CO=$auto$alumacc.cc:485:replace_alu$1045.C [30]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) soc_top.$auto$alumacc.cc:485:replace_alu$1045.slice[31].carry: CO=$auto$alumacc.cc:485:replace_alu$1045.C [31]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) soc_top.$auto$alumacc.cc:485:replace_alu$1045.slice[3].carry: CO=$auto$alumacc.cc:485:replace_alu$1045.C [3]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) soc_top.$auto$alumacc.cc:485:replace_alu$1045.slice[4].carry: CO=$auto$alumacc.cc:485:replace_alu$1045.C [4]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) soc_top.$auto$alumacc.cc:485:replace_alu$1045.slice[5].carry: CO=$auto$alumacc.cc:485:replace_alu$1045.C [5]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) soc_top.$auto$alumacc.cc:485:replace_alu$1045.slice[6].carry: CO=$auto$alumacc.cc:485:replace_alu$1045.C [6]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) soc_top.$auto$alumacc.cc:485:replace_alu$1045.slice[7].carry: CO=$auto$alumacc.cc:485:replace_alu$1045.C [7]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) soc_top.$auto$alumacc.cc:485:replace_alu$1045.slice[8].carry: CO=$auto$alumacc.cc:485:replace_alu$1045.C [8]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) soc_top.$auto$alumacc.cc:485:replace_alu$1045.slice[9].carry: CO=$auto$alumacc.cc:485:replace_alu$1045.C [9]
+
+4.33.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module soc_top.
+<suppressed ~19 debug messages>
+
+4.33.3. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\soc_top'.
+<suppressed ~171 debug messages>
+Removed a total of 57 cells.
+
+4.33.4. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $auto$ff.cc:266:slice$6035 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [7], Q = \core.regs.r[4] [7], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$6034 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [6], Q = \core.regs.r[4] [6], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$6033 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [5], Q = \core.regs.r[4] [5], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$6032 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [4], Q = \core.regs.r[4] [4], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$6031 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [3], Q = \core.regs.r[4] [3], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$6030 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [2], Q = \core.regs.r[4] [2], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$6029 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [1], Q = \core.regs.r[4] [1], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$6028 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [0], Q = \core.regs.r[4] [0], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$6026 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [7], Q = \core.regs.r[5] [7], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$6025 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [6], Q = \core.regs.r[5] [6], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$6024 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [5], Q = \core.regs.r[5] [5], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$6023 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [4], Q = \core.regs.r[5] [4], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$6022 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [3], Q = \core.regs.r[5] [3], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$6021 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [2], Q = \core.regs.r[5] [2], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$6020 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [1], Q = \core.regs.r[5] [1], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$6019 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [0], Q = \core.regs.r[5] [0], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$5607 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [7], Q = \core.regs.r[7] [7], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$5606 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [6], Q = \core.regs.r[7] [6], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$5605 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [5], Q = \core.regs.r[7] [5], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$5604 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [4], Q = \core.regs.r[7] [4], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$5603 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [3], Q = \core.regs.r[7] [3], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$5602 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [2], Q = \core.regs.r[7] [2], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$5601 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [1], Q = \core.regs.r[7] [1], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$5600 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [0], Q = \core.regs.r[7] [0], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$5487 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [7], Q = \core.regs.r[1] [7], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$5486 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [6], Q = \core.regs.r[1] [6], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$5485 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [5], Q = \core.regs.r[1] [5], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$5484 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [4], Q = \core.regs.r[1] [4], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$5483 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [3], Q = \core.regs.r[1] [3], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$5482 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [2], Q = \core.regs.r[1] [2], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$5481 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [1], Q = \core.regs.r[1] [1], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$5480 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [0], Q = \core.regs.r[1] [0], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$5419 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [7], Q = \core.regs.r[3] [7], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$5418 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [6], Q = \core.regs.r[3] [6], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$5417 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [5], Q = \core.regs.r[3] [5], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$5416 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [4], Q = \core.regs.r[3] [4], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$5415 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [3], Q = \core.regs.r[3] [3], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$5414 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [2], Q = \core.regs.r[3] [2], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$5413 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [1], Q = \core.regs.r[3] [1], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$5412 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [0], Q = \core.regs.r[3] [0], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$5372 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [7], Q = \core.regs.r[2] [7], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$5371 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [6], Q = \core.regs.r[2] [6], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$5370 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [5], Q = \core.regs.r[2] [5], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$5369 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [4], Q = \core.regs.r[2] [4], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$5368 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [3], Q = \core.regs.r[2] [3], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$5367 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [2], Q = \core.regs.r[2] [2], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$5366 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [1], Q = \core.regs.r[2] [1], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$5365 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [0], Q = \core.regs.r[2] [0], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$5346 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [7], Q = \core.regs.r[6] [7], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$5345 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [6], Q = \core.regs.r[6] [6], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$5344 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [5], Q = \core.regs.r[6] [5], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$5343 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [4], Q = \core.regs.r[6] [4], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$5342 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [3], Q = \core.regs.r[6] [3], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$5341 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [2], Q = \core.regs.r[6] [2], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$5340 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [1], Q = \core.regs.r[6] [1], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$5339 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [0], Q = \core.regs.r[6] [0], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$3877 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [7], Q = \core.regs.r[0] [7], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$3876 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [6], Q = \core.regs.r[0] [6], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$3875 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [5], Q = \core.regs.r[0] [5], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$3874 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [4], Q = \core.regs.r[0] [4], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$3873 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [3], Q = \core.regs.r[0] [3], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$3872 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [2], Q = \core.regs.r[0] [2], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$3871 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [1], Q = \core.regs.r[0] [1], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$3870 ($_DFFE_PP_) from module soc_top (D = \core.regs.wd [0], Q = \core.regs.r[0] [0], rval = 1'0).
+Setting constant 0-bit at position 0 on $auto$ff.cc:266:slice$5508 ($_SDFFE_PP0P_) from module soc_top.
+
+4.33.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \soc_top..
+Removed 65 unused cells and 39 unused wires.
+<suppressed ~66 debug messages>
+
+4.33.6. Rerunning OPT passes. (Removed registers in this run.)
+
+4.33.7. Running ICE40 specific optimizations.
+
+4.33.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module soc_top.
+<suppressed ~30 debug messages>
+
+4.33.9. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\soc_top'.
+Removed a total of 0 cells.
+
+4.33.10. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.33.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \soc_top..
+Removed 0 unused cells and 29 unused wires.
+<suppressed ~1 debug messages>
+
+4.33.12. Rerunning OPT passes. (Removed registers in this run.)
+
+4.33.13. Running ICE40 specific optimizations.
+
+4.33.14. Executing OPT_EXPR pass (perform const folding).
+Optimizing module soc_top.
+
+4.33.15. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\soc_top'.
+Removed a total of 0 cells.
+
+4.33.16. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.33.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \soc_top..
+
+4.33.18. Finished OPT passes. (There is nothing left to do.)
+
+4.34. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+
+4.35. Executing TECHMAP pass (map to technology primitives).
+
+4.35.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/ice40/ff_map.v
+Parsing Verilog input from `/usr/bin/../share/yosys/ice40/ff_map.v' to AST representation.
+Generating RTLIL representation for module `\$_DFF_N_'.
+Generating RTLIL representation for module `\$_DFF_P_'.
+Generating RTLIL representation for module `\$_DFFE_NP_'.
+Generating RTLIL representation for module `\$_DFFE_PP_'.
+Generating RTLIL representation for module `\$_DFF_NP0_'.
+Generating RTLIL representation for module `\$_DFF_NP1_'.
+Generating RTLIL representation for module `\$_DFF_PP0_'.
+Generating RTLIL representation for module `\$_DFF_PP1_'.
+Generating RTLIL representation for module `\$_DFFE_NP0P_'.
+Generating RTLIL representation for module `\$_DFFE_NP1P_'.
+Generating RTLIL representation for module `\$_DFFE_PP0P_'.
+Generating RTLIL representation for module `\$_DFFE_PP1P_'.
+Generating RTLIL representation for module `\$_SDFF_NP0_'.
+Generating RTLIL representation for module `\$_SDFF_NP1_'.
+Generating RTLIL representation for module `\$_SDFF_PP0_'.
+Generating RTLIL representation for module `\$_SDFF_PP1_'.
+Generating RTLIL representation for module `\$_SDFFCE_NP0P_'.
+Generating RTLIL representation for module `\$_SDFFCE_NP1P_'.
+Generating RTLIL representation for module `\$_SDFFCE_PP0P_'.
+Generating RTLIL representation for module `\$_SDFFCE_PP1P_'.
+Successfully finished Verilog frontend.
+
+4.35.2. Continuing TECHMAP pass.
+Using template \$_DFFE_PP_ for cells of type $_DFFE_PP_.
+Using template \$_SDFFCE_PP0P_ for cells of type $_SDFFCE_PP0P_.
+Using template \$_SDFF_PP0_ for cells of type $_SDFF_PP0_.
+Using template \$_DFF_P_ for cells of type $_DFF_P_.
+No more expansions possible.
+<suppressed ~1263 debug messages>
+
+4.36. Executing OPT_EXPR pass (perform const folding).
+Optimizing module soc_top.
+
+4.37. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+Mapping soc_top.$auto$alumacc.cc:485:replace_alu$1042.slice[0].carry ($lut).
+Mapping soc_top.$auto$alumacc.cc:485:replace_alu$1045.slice[0].carry ($lut).
+Mapping soc_top.$auto$alumacc.cc:485:replace_alu$1045.slice[10].carry ($lut).
+
+4.38. Executing ICE40_OPT pass (performing simple optimizations).
+
+4.38.1. Running ICE40 specific optimizations.
+
+4.38.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module soc_top.
+<suppressed ~86 debug messages>
+
+4.38.3. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\soc_top'.
+<suppressed ~345 debug messages>
+Removed a total of 115 cells.
+
+4.38.4. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.38.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \soc_top..
+Removed 0 unused cells and 6452 unused wires.
+<suppressed ~1 debug messages>
+
+4.38.6. Rerunning OPT passes. (Removed registers in this run.)
+
+4.38.7. Running ICE40 specific optimizations.
+
+4.38.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module soc_top.
+
+4.38.9. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\soc_top'.
+Removed a total of 0 cells.
+
+4.38.10. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.38.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \soc_top..
+
+4.38.12. Finished OPT passes. (There is nothing left to do.)
+
+4.39. Executing TECHMAP pass (map to technology primitives).
+
+4.39.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/ice40/latches_map.v
+Parsing Verilog input from `/usr/bin/../share/yosys/ice40/latches_map.v' to AST representation.
+Generating RTLIL representation for module `\$_DLATCH_N_'.
+Generating RTLIL representation for module `\$_DLATCH_P_'.
+Successfully finished Verilog frontend.
+
+4.39.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+4.40. Executing ABC pass (technology mapping using ABC).
+
+4.40.1. Extracting gate netlist of module `\soc_top' to `<abc-temp-dir>/input.blif'..
+Extracted 2036 gates and 3299 wires to a netlist network with 1261 inputs and 243 outputs.
+
+4.40.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lut <abc-temp-dir>/lutdefs.txt 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + dch -f 
+ABC: + if 
+ABC: + mfs2 
+ABC: + lutpack -S 1 
+ABC: + dress <abc-temp-dir>/input.blif 
+ABC: Total number of equiv classes                =     457.
+ABC: Participating nodes from both networks       =     986.
+ABC: Participating nodes from the first network   =     465. (  36.76 % of nodes)
+ABC: Participating nodes from the second network  =     521. (  41.19 % of nodes)
+ABC: Node pairs (any polarity)                    =     465. (  36.76 % of names can be moved)
+ABC: Node pairs (same polarity)                   =     318. (  25.14 % of names can be moved)
+ABC: Total runtime =     0.14 sec
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+4.40.1.2. Re-integrating ABC results.
+ABC RESULTS:              $lut cells:     1263
+ABC RESULTS:        internal signals:     1795
+ABC RESULTS:           input signals:     1261
+ABC RESULTS:          output signals:      243
+Removing temp directory.
+
+4.41. Executing ICE40_WRAPCARRY pass (wrap carries).
+
+4.42. Executing TECHMAP pass (map to technology primitives).
+
+4.42.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/ice40/ff_map.v
+Parsing Verilog input from `/usr/bin/../share/yosys/ice40/ff_map.v' to AST representation.
+Generating RTLIL representation for module `\$_DFF_N_'.
+Generating RTLIL representation for module `\$_DFF_P_'.
+Generating RTLIL representation for module `\$_DFFE_NP_'.
+Generating RTLIL representation for module `\$_DFFE_PP_'.
+Generating RTLIL representation for module `\$_DFF_NP0_'.
+Generating RTLIL representation for module `\$_DFF_NP1_'.
+Generating RTLIL representation for module `\$_DFF_PP0_'.
+Generating RTLIL representation for module `\$_DFF_PP1_'.
+Generating RTLIL representation for module `\$_DFFE_NP0P_'.
+Generating RTLIL representation for module `\$_DFFE_NP1P_'.
+Generating RTLIL representation for module `\$_DFFE_PP0P_'.
+Generating RTLIL representation for module `\$_DFFE_PP1P_'.
+Generating RTLIL representation for module `\$_SDFF_NP0_'.
+Generating RTLIL representation for module `\$_SDFF_NP1_'.
+Generating RTLIL representation for module `\$_SDFF_PP0_'.
+Generating RTLIL representation for module `\$_SDFF_PP1_'.
+Generating RTLIL representation for module `\$_SDFFCE_NP0P_'.
+Generating RTLIL representation for module `\$_SDFFCE_NP1P_'.
+Generating RTLIL representation for module `\$_SDFFCE_PP0P_'.
+Generating RTLIL representation for module `\$_SDFFCE_PP1P_'.
+Successfully finished Verilog frontend.
+
+4.42.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~22 debug messages>
+Removed 14 unused cells and 2001 unused wires.
+
+4.43. Executing OPT_LUT pass (optimize LUTs).
+Discovering LUTs.
+Number of LUTs:     1284
+  1-LUT               17
+  2-LUT              214
+  3-LUT              131
+  4-LUT              922
+  with \SB_CARRY    (#0)   20
+  with \SB_CARRY    (#1)   18
+
+Eliminating LUTs.
+Number of LUTs:     1284
+  1-LUT               17
+  2-LUT              214
+  3-LUT              131
+  4-LUT              922
+  with \SB_CARRY    (#0)   20
+  with \SB_CARRY    (#1)   18
+
+Combining LUTs.
+Number of LUTs:     1275
+  1-LUT               16
+  2-LUT              205
+  3-LUT              125
+  4-LUT              929
+  with \SB_CARRY    (#0)   20
+  with \SB_CARRY    (#1)   18
+
+Eliminated 0 LUTs.
+Combined 9 LUTs.
+<suppressed ~10514 debug messages>
+
+4.44. Executing TECHMAP pass (map to technology primitives).
+
+4.44.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/ice40/cells_map.v
+Parsing Verilog input from `/usr/bin/../share/yosys/ice40/cells_map.v' to AST representation.
+Generating RTLIL representation for module `\$lut'.
+Successfully finished Verilog frontend.
+
+4.44.2. Continuing TECHMAP pass.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0001 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00010000 for cells of type $lut.
+Using template $paramod$c600b4b1adc22857e1c1ba3b6aeb516fabe09da0\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00110101 for cells of type $lut.
+Using template $paramod$6a34cd5b50e324824168b4186d0b04ba5e83b039\$lut for cells of type $lut.
+Using template $paramod$de3d8c0ac9a85f776878d56395b6e0bf04ae72e7\$lut for cells of type $lut.
+Using template $paramod$99a2a175d178a040bb1ffceb53184fb0f59423c6\$lut for cells of type $lut.
+Using template $paramod$bdb7f9ed72fd4f5c7ad81c376f2d8a5c72a0098d\$lut for cells of type $lut.
+Using template $paramod$acf49cb7bd2805dee4b4ebb218aa5924b1be7704\$lut for cells of type $lut.
+Using template $paramod$571404c0889eaf57f492cb5e37f8acb5df5852f9\$lut for cells of type $lut.
+Using template $paramod$6d6beead1425af15cf78b27fd9b11b41b5d4bce8\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01000000 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00001110 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11101111 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00111010 for cells of type $lut.
+Using template $paramod$8b24407096beec47292ddeb1567a058197a320b9\$lut for cells of type $lut.
+Using template $paramod$38f9bf4dd2329347b8471f0a98443dd323386889\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11100000 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10111111 for cells of type $lut.
+Using template $paramod$b56193ab97821a8443232c123d95a4632f2bc92f\$lut for cells of type $lut.
+Using template $paramod$658b9ed803f0d3d335616d3858b53e0a2522f1e8\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01010011 for cells of type $lut.
+Using template $paramod$4b2297966ddb718657b80566604f97685ffc0120\$lut for cells of type $lut.
+Using template $paramod$12879138d1e376f344e47ea40be66b776233be75\$lut for cells of type $lut.
+Using template $paramod$fd904e9e35cfd343a9df248824bd3f1408724879\$lut for cells of type $lut.
+Using template $paramod$973818279bc95792902f3c09371fd2407d04a2a5\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1000 for cells of type $lut.
+Using template $paramod$57f7afebfa9732549cb788bc2be0c86eb878c86f\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0100 for cells of type $lut.
+Using template $paramod$a670b08a47dd8a34f954c50cd06e9996d77e8467\$lut for cells of type $lut.
+Using template $paramod$b431bfd938e35871dd0b7668e1503c7e8b9d491c\$lut for cells of type $lut.
+Using template $paramod$933f4f3e373a784da64d137def3625bdd36d1695\$lut for cells of type $lut.
+Using template $paramod$06a49eeef9c9c0ca3eeb308c4b5ee09a412d6201\$lut for cells of type $lut.
+Using template $paramod$272652f6c6fbe9a75eff76e45cc7e2788835518b\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10000000 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11001010 for cells of type $lut.
+Using template $paramod$2ea69c779d6c1b79ac5a87b0d1523c67d5628dba\$lut for cells of type $lut.
+Using template $paramod$8ff049b8516c2f8f74e5ea53e4e574b0441ac9d7\$lut for cells of type $lut.
+Using template $paramod$2d8ecce5c907513cebcd38ab5efe0fc26fc03464\$lut for cells of type $lut.
+Using template $paramod$7a9d9396461df152f697894fa3b294ad1b285e08\$lut for cells of type $lut.
+Using template $paramod$d6d3aaeac1b9aa2c4b652c48e0deb565040dda72\$lut for cells of type $lut.
+Using template $paramod$ae9b8abdb4f811ce37985dd5106af9cd21223954\$lut for cells of type $lut.
+Using template $paramod$ae0cfea6ea6f2637ba2fb2175ec0ba7870bbdcd7\$lut for cells of type $lut.
+Using template $paramod$1843b3c15f2447d117e2d5de9b00f791ef5f9fa3\$lut for cells of type $lut.
+Using template $paramod$43779580bfffd5d5a9f321249a174febf1dac288\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1110 for cells of type $lut.
+Using template $paramod$6e238df02989b317f10820a22773676e71120644\$lut for cells of type $lut.
+Using template $paramod$c1199f8981eafbdb249b1b209ba0903e3842f9dd\$lut for cells of type $lut.
+Using template $paramod$fe9a0158d0352193457c4f5b6282ac86d35fb3ee\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1011 for cells of type $lut.
+Using template $paramod$ad3a97108c9f4d10f8acfa309b668b9455d3d733\$lut for cells of type $lut.
+Using template $paramod$240307bbace6557f3d46ac64c87ca4d697801fc3\$lut for cells of type $lut.
+Using template $paramod$c5b694ec89d7629b942ccf6a9be1d39e24f8edec\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01110000 for cells of type $lut.
+Using template $paramod$59c595af41d4a5cce2d588c3a5f1342749ce7a77\$lut for cells of type $lut.
+Using template $paramod$e053a22d78e6bd5ea33183ea69976f0db741be0e\$lut for cells of type $lut.
+Using template $paramod$0073a29ad6fb1dacbfbb342f534a9cecc951ce61\$lut for cells of type $lut.
+Using template $paramod$179512a187da069f3b79ef6612a41e494e7d54b6\$lut for cells of type $lut.
+Using template $paramod$ea0faad69a26c91786a25961ea149d0e0961eb1f\$lut for cells of type $lut.
+Using template $paramod$463c5352338fa59d017fcc052930acc6a5b3b87a\$lut for cells of type $lut.
+Using template $paramod$acf24144bd04b2510ba144e14b69922c6aff2b7e\$lut for cells of type $lut.
+Using template $paramod$71d951b20e73043168c1656217d126e617052faa\$lut for cells of type $lut.
+Using template $paramod$cde3aa23c1efa60a470cf0f0281347d6ba585afa\$lut for cells of type $lut.
+Using template $paramod$608f40069c27841a5b3bdf03643a34bdc8974072\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0111 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000001\LUT=2'01 for cells of type $lut.
+Using template $paramod$0de052767abdccc3aefc818722bdc3c7850d25d6\$lut for cells of type $lut.
+Using template $paramod$b93d1ea7a612a32c185108f67a153d44ffb9aac2\$lut for cells of type $lut.
+Using template $paramod$adac5163f2ca606e303e4fcb6e4ac1a8cfe9825d\$lut for cells of type $lut.
+Using template $paramod$cc14edb43bcbbd83b718cef08414cb23048bb6d0\$lut for cells of type $lut.
+Using template $paramod$e49f6e3576ef1a6d2f58c54414dbb786af8cc869\$lut for cells of type $lut.
+Using template $paramod$4282def8dbd6df3d1248ad282c629bee684502c2\$lut for cells of type $lut.
+Using template $paramod$8c24dc0cdd336b7fb88bbf7eed45cec5cbae862b\$lut for cells of type $lut.
+Using template $paramod$c24d9ed40e5d7b4d1502e6ff40a3ff1fce63522e\$lut for cells of type $lut.
+Using template $paramod$db17a9a11e777f7a9691b0c8dcc9d5785e9de410\$lut for cells of type $lut.
+Using template $paramod$a9334a4926470ce1833f9252e5e465c7b1118e6b\$lut for cells of type $lut.
+Using template $paramod$bba54c1ef87367812b4c15f4aed5ac70773df775\$lut for cells of type $lut.
+Using template $paramod$60a132598b4ab081bd8052743561ac2ca6ee33d5\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11000101 for cells of type $lut.
+Using template $paramod$c24ed72ebb67e9ead6029e42e909ef7fc0abbb11\$lut for cells of type $lut.
+Using template $paramod$99f5ea629bc0b2d6223dcd9263aad09345f81fea\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01100000 for cells of type $lut.
+Using template $paramod$c5f3c57a6d466a2f42208bafb8985b96ce884440\$lut for cells of type $lut.
+Using template $paramod$ed10455c824c2a3761aabdeb1e31dad905f66e6e\$lut for cells of type $lut.
+Using template $paramod$a15fd389a2f54cb7b94707b25934d226e68d9e2e\$lut for cells of type $lut.
+Using template $paramod$a59507d273cd827eb6c46c37820d50a1b717efdf\$lut for cells of type $lut.
+Using template $paramod$679623a49739aaad0b75cdf16fd8fdf9be844ed1\$lut for cells of type $lut.
+Using template $paramod$d4fae2c0d9ad2966369cd4e39b81c71bcd1327c9\$lut for cells of type $lut.
+Using template $paramod$dddfdc2633093a03e6470d46e677d9447254dca8\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11110100 for cells of type $lut.
+Using template $paramod$4ce9ffcd115677b3a959ea5e1daa0de4318f7bf9\$lut for cells of type $lut.
+Using template $paramod$a4df2b5be2b644499880e088a11556935f22b401\$lut for cells of type $lut.
+No more expansions possible.
+<suppressed ~2474 debug messages>
+Removed 0 unused cells and 2997 unused wires.
+
+4.45. Executing AUTONAME pass.
+Renamed 44722 objects in module soc_top (72 iterations).
+<suppressed ~3327 debug messages>
+
+4.46. Executing HIERARCHY pass (managing design hierarchy).
+
+4.46.1. Analyzing design hierarchy..
+Top module:  \soc_top
+
+4.46.2. Analyzing design hierarchy..
+Top module:  \soc_top
+Removed 0 unused modules.
+
+4.47. Printing statistics.
+
+=== soc_top ===
+
+   Number of wires:                974
+   Number of wire bits:           4050
+   Number of public wires:         974
+   Number of public wire bits:    4050
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2548
+     SB_CARRY                       32
+     SB_DFF                          1
+     SB_DFFE                      1100
+     SB_DFFESR                     122
+     SB_DFFSR                       18
+     SB_LUT4                      1275
+
+4.48. Executing CHECK pass (checking for obvious problems).
+Checking module soc_top...
+Found and reported 0 problems.
+
+4.49. Executing JSON backend.
+
+5. Executing CHECK pass (checking for obvious problems).
+Checking module soc_top...
+Found and reported 0 problems.
+
+End of script. Logfile hash: 5bce74dc2e, CPU: user 4.56s system 0.07s, MEM: 39.75 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 41% 1x abc (3 sec), 14% 29x opt_expr (1 sec), ...

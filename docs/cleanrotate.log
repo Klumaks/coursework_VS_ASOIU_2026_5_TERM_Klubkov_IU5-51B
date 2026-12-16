@@ -1,0 +1,11 @@
+mkdir -p build
+python3 assembler/assembler.py firmware/rotate.asm build/rotate.hex
+iverilog -g2012 -s rotate_tb -o build/rotate tests/rotate_tb.v rtl/cpu_core.v rtl/soc_top.v
+iverilog -g2012 -DMANUAL -s rotate_tb -o build/manual tests/rotate_tb.v rtl/cpu_core.v rtl/soc_top.v
+vvp build/manual +demo
+Demo N=4 K=1: [40, 10, 20, 30]
+tests/rotate_tb.v:84: $finish called at 950000 (1ps)
+vvp build/rotate +trace +demo
+VCD info: dumpfile build/rotate.vcd opened for output.
+Demo N=4 K=1: [40, 10, 20, 30]
+tests/rotate_tb.v:84: $finish called at 950000 (1ps)

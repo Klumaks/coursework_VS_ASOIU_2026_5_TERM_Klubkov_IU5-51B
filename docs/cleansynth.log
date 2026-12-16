@@ -1,0 +1,7 @@
+yosys -l build/synth.log -q -p 'read_verilog rtl/cpu_core.v rtl/soc_top.v; chparam -set ROM_FILE "build/alu.hex" soc_top; synth_ice40 -top soc_top -json build/soc.json; check -assert'
+LD_LIBRARY_PATH=build/tools/usr/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH PATH=build/tools/usr/bin:$PATH nextpnr-ice40 --hx8k --package ct256 --json build/soc.json --asc build/soc.asc --freq 10 --seed 1 --report build/timing.json >build/pnr.log 2>&1
+grep -E "ICESTORM_(LC|RAM):|Max frequency" build/pnr.log
+Info: 	         ICESTORM_LC:  2494/ 7680    32%
+Info: 	        ICESTORM_RAM:     0/   32     0%
+Info: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 51.09 MHz (PASS at 10.00 MHz)
+Info: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 51.83 MHz (PASS at 10.00 MHz)

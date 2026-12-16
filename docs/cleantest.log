@@ -1,0 +1,23 @@
+iverilog -g2012 -s ram_tb -o build/ram tests/ram_tb.v rtl/cpu_core.v rtl/soc_top.v
+iverilog -g2012 -s check_tb -o build/check tests/check_tb.v rtl/cpu_core.v rtl/soc_top.v
+iverilog -g2012 -s isa_tb -o build/isa tests/isa_tb.v rtl/cpu_core.v rtl/soc_top.v
+cmp firmware/rotate.hex build/rotate.hex
+cmp firmware/alu.hex build/alu.hex
+PYTHONPATH=assembler python3 tests/verify.py
+PASS: assembler 24 words match, padding and 9 negative cases
+vvp build/ram
+VCD info: dumpfile build/ram_copy.vcd opened for output.
+PASS: RAM[20] = a5 copied to RAM[40], source preserved, halted after 11 cycles
+tests/ram_tb.v:48: $finish called at 120000 (1ps)
+vvp build/check
+VCD info: dumpfile build/io.vcd opened for output.
+PASS: 100 ALU requests, cache hits=1442 misses=1702
+tests/check_tb.v:36: $finish called at 31470000 (1ps)
+vvp build/isa
+PASS: NOT, R0, dependency, jump flush and HALT
+tests/isa_tb.v:24: $finish called at 260000 (1ps)
+vvp build/rotate +trace
+VCD info: dumpfile build/rotate.vcd opened for output.
+Demo N=4 K=1: [40, 10, 20, 30]
+PASS: 8193 rotation cases; RAM outside output preserved
+tests/rotate_tb.v:94: $finish called at 30393770000 (1ps)
