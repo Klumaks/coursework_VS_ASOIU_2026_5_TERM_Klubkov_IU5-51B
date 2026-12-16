@@ -1,0 +1,13 @@
+@28
+rotate_tb.dut.clk
+rotate_tb.dut.reset
+rotate_tb.dut.hit
+rotate_tb.dut.core.valid
+@22
+rotate_tb.dut.core.ex_pc[5:0]
+rotate_tb.dut.core.ir[15:0]
+rotate_tb.dut.data_addr[7:0]
+rotate_tb.dut.data_out[7:0]
+@28
+rotate_tb.dut.data_we
+rotate_tb.dut.halted

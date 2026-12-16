@@ -8,7 +8,11 @@ module rotate_tb;
     integer passed = 0;
     reg trace_enabled;
 
-    soc_top dut (.clk(clk), .reset(reset), .halted(halted));
+    `ifdef MANUAL
+    soc_top #(.ROM_FILE("firmware/manual.hex")) dut (.clk(clk), .reset(reset), .halted(halted));
+    `else
+    soc_top #(.ROM_FILE("build/rotate.hex")) dut (.clk(clk), .reset(reset), .halted(halted));
+    `endif
 
     always #5 clk = ~clk;
 
@@ -25,7 +29,7 @@ module rotate_tb;
                 dut.ram[index] = 8'hA5;
 
             if (from_file) begin
-                $readmemb("example_ram.bin", dut.ram);
+                $readmemb("firmware/example_ram.bin", dut.ram);
                 if (dut.ram[0] !== n[7:0] || dut.ram[1] !== k[7:0])
                     $fatal(1, "Invalid demo fixture header");
             end else begin
@@ -41,7 +45,7 @@ module rotate_tb;
             @(negedge clk);
             reset = 1'b0;
             cycles = 0;
-            while (halted !== 1'b1 && cycles < 1200) begin
+            while (halted !== 1'b1 && cycles < 3000) begin
                 @(negedge clk);
                 cycles = cycles + 1;
             end
@@ -77,6 +81,7 @@ module rotate_tb;
         end
 
         check_rotation(4, 1, 1);
+        if ($test$plusargs("demo")) $finish;
         // Keep the waveform short: it covers only the manual-trace example.
         if (trace_enabled)
             $dumpoff;

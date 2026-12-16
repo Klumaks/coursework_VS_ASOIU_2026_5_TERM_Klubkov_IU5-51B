@@ -11,7 +11,7 @@ module ram_tb;
     wire halted;
     integer cycles;
 
-    soc_top #(.ROM_FILE("ram_copy.hex")) dut (
+    soc_top #(.ROM_FILE("firmware/ram_copy.hex")) dut (
         .clk(clk),
         .reset(reset),
         .halted(halted)
